@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0e0c">
   <meta name="description" content="SATELLITE — a private space, only invited.">
   <title>SATELLITE — Private space</title>
@@ -17,7 +17,7 @@
       --line-strong: rgba(222, 236, 226, .15);
       --text: #e9eee9;
       --muted: #929c94;
-      --quiet: #667169;
+      --quiet: #89948b;
       --green: #8eaa94;
       --green-bright: #b0c6b4;
       --danger: #c77f78;
@@ -60,6 +60,7 @@
     .entry-brand .brand-mark svg { width:20px; height:20px; }
     .entry-brand .brand-word { font-size:15px; }
     .entry-card { padding: 34px 36px 29px; border:1px solid var(--line); border-radius:var(--radius); background:rgba(16,21,18,.88); box-shadow:var(--shadow); }
+    .entry-card[hidden] { display:none; }
     .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.16em; font-size:10px; font-weight:650; }
     h1, h2, h3, p { margin-top:0; }
     .entry-card h1 { margin:10px 0 8px; font-size:27px; letter-spacing:-.04em; font-weight:540; }
@@ -71,7 +72,7 @@
     .field { margin-bottom:16px; }
     .field label { display:flex; justify-content:space-between; gap:10px; margin:0 0 8px; color:#c8d0ca; font-size:12px; font-weight:550; }
     .field input { width:100%; height:45px; padding:0 13px; border:1px solid var(--line-strong); border-radius:10px; background:#0c100d; color:var(--text); transition:border .2s, box-shadow .2s; }
-    .field input::placeholder { color:#59645c; }
+    .field input::placeholder { color:#89948b; }
     .field input:hover { border-color:rgba(222,236,226,.23); }
     .field input:focus { outline:none; border-color:rgba(142,170,148,.72); box-shadow:0 0 0 3px rgba(142,170,148,.1); }
     .input-wrap { position:relative; }
@@ -132,16 +133,73 @@
     .message-meta strong { color:#b8c2ba; font-weight:550; }
     .bubble { padding:12px 14px; border:1px solid var(--line); border-radius:4px 14px 14px 14px; background:var(--surface-raised); color:#d8dfd9; line-height:1.58; font-size:13px; }
     .mine .bubble { border-color:rgba(142,170,148,.2); border-radius:14px 4px 14px 14px; background:#1a241c; }
-    .demo-banner { margin:0 0 15px; padding:9px 12px; border:1px solid rgba(198,165,107,.15); border-radius:9px; color:#ae9d7d; font-size:10px; text-align:center; }
+    .security-notice { margin:0 0 15px; padding:9px 12px; border:1px solid rgba(198,165,107,.15); border-radius:9px; color:#ae9d7d; font-size:10px; text-align:center; }
     .composer { display:flex; gap:10px; padding:15px 0 max(20px, env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
     .composer input { flex:1; min-width:0; height:46px; padding:0 15px; border:1px solid var(--line-strong); border-radius:11px; background:#0f1310; color:var(--text); }
     .composer input::placeholder { color:#657168; }
     .composer .primary-btn { width:46px; min-width:46px; height:46px; padding:0; margin:0; border-radius:11px; }
     .composer .primary-btn svg { width:17px; height:17px; }
+    .workspace-shell { width:min(100% - 48px, 1120px); margin:0 auto; }
+    .workspace-heading { padding:38px 0 24px; }
+    .workspace-heading h1 { margin:8px 0 7px; font-size:29px; font-weight:540; letter-spacing:-.04em; }
+    .workspace-heading p { margin:0; color:var(--muted); font-size:12px; }
+    .workspace-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+    .nav-btn { min-height:36px; padding:0 13px; border:1px solid var(--line); border-radius:9px; background:transparent; color:var(--muted); font-size:11px; cursor:pointer; }
+    .nav-btn.active, .nav-btn:hover { border-color:rgba(142,170,148,.35); background:rgba(142,170,148,.08); color:#c9d8cb; }
+    .workspace-panel { padding:22px; border:1px solid var(--line); border-radius:14px; background:rgba(16,21,18,.78); }
+    .workspace-panel h2 { margin:0 0 6px; font-size:15px; font-weight:560; }
+    .workspace-panel > p { margin:0 0 18px; color:var(--muted); font-size:11px; line-height:1.6; }
+    .workspace-search { display:flex; gap:9px; margin-bottom:14px; }
+    .workspace-search input, .profile-form input { min-width:0; height:42px; padding:0 12px; border:1px solid var(--line-strong); border-radius:9px; background:#0c100d; color:var(--text); }
+    .workspace-search input { flex:1; }
+    .profile-form { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:9px; margin-bottom:20px; }
+    .profile-form[hidden] { display:none; }
+    .member-list { display:grid; gap:8px; }
+    .member-card { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.015); }
+    .member-card-main { min-width:0; display:flex; align-items:center; gap:11px; }
+    .member-avatar { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border:1px solid var(--line-strong); border-radius:50%; color:#c6d4c8; background:#18211a; font-size:12px; }
+    .member-card strong { display:block; color:#dce3dd; font-size:12px; font-weight:560; }
+    .member-card small { display:block; margin-top:4px; color:var(--quiet); font-size:10px; }
+    .workspace-status { min-height:18px; margin:12px 0 0; color:var(--quiet); font-size:11px; line-height:1.5; }
+    .workspace-status.error { color:#d99891; }
+    .workspace-status.success { color:#adc5b1; }
+    .chat-shell { width:100%; height:100vh; height:100svh; display:flex; flex-direction:column; }
+    .chat-layout { width:min(100% - 48px, 1120px); flex:1; min-height:0; margin:18px auto 22px; display:grid; grid-template-columns:290px minmax(0,1fr); gap:14px; }
+    .chat-sidebar, .chat-panel { min-height:0; border:1px solid var(--line); border-radius:14px; background:rgba(16,21,18,.78); overflow:hidden; }
+    .chat-sidebar { display:flex; flex-direction:column; }
+    .chat-sidebar-head { padding:17px; border-bottom:1px solid var(--line); }
+    .chat-sidebar-head h2 { margin:0; font-size:13px; font-weight:560; }
+    .conversation-list { flex:1; overflow:auto; }
+    .conversation-item { width:100%; display:flex; align-items:flex-start; gap:10px; padding:13px 15px; text-align:left; border:0; border-bottom:1px solid rgba(255,255,255,.035); background:transparent; color:var(--text); cursor:pointer; }
+    .conversation-item:hover, .conversation-item.active { background:rgba(142,170,148,.08); }
+    .conversation-item-main { min-width:0; flex:1; }
+    .conversation-item-top { display:flex; justify-content:space-between; gap:8px; }
+    .conversation-item strong { color:#d8dfd9; font-size:11px; font-weight:560; }
+    .conversation-item time { color:var(--quiet); font-size:9px; white-space:nowrap; }
+    .conversation-item small { display:block; margin-top:5px; color:var(--quiet); font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .chat-panel { display:flex; flex-direction:column; }
+    .active-chat-head { display:flex; align-items:center; gap:11px; min-height:65px; padding:11px 16px; border-bottom:1px solid var(--line); }
+    .active-chat-head h2 { margin:0; font-size:13px; font-weight:560; }
+    .active-chat-head small { display:block; margin-top:4px; color:var(--quiet); font-size:10px; }
+    .chat-empty { flex:1; display:grid; place-items:center; padding:30px; color:var(--quiet); font-size:12px; text-align:center; }
+    .messages { flex:1; min-height:0; overflow:auto; padding:18px; display:flex; flex-direction:column; gap:14px; }
+    .message { max-width:min(78%, 520px); display:flex; flex-direction:column; gap:6px; align-self:flex-start; }
+    .message.mine { align-self:flex-end; }
+    .message-meta { display:flex; align-items:center; gap:8px; color:var(--quiet); font-size:9px; }
+    .message.mine .message-meta { justify-content:flex-end; }
+    .bubble { padding:10px 13px; border:1px solid var(--line); border-radius:4px 13px 13px 13px; background:var(--surface-raised); color:#d8dfd9; line-height:1.55; font-size:12px; overflow-wrap:anywhere; white-space:pre-wrap; }
+    .mine .bubble { border-color:rgba(142,170,148,.2); border-radius:13px 4px 13px 13px; background:#1a241c; }
+    .composer textarea { flex:1; min-width:0; min-height:44px; max-height:130px; resize:vertical; padding:12px 14px; border:1px solid var(--line-strong); border-radius:11px; background:#0f1310; color:var(--text); font:inherit; font-size:12px; }
+    .composer textarea:focus, .workspace-search input:focus, .profile-form input:focus { outline:none; border-color:rgba(142,170,148,.72); box-shadow:0 0 0 3px rgba(142,170,148,.1); }
+    .composer textarea::placeholder { color:#657168; }
+    .composer { display:flex; align-items:flex-end; gap:9px; margin:0 16px; padding:12px 0 max(14px, env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
+    .composer .primary-btn { width:46px; min-width:46px; height:46px; padding:0; margin:0; border-radius:11px; }
+    .composer .primary-btn svg { width:17px; height:17px; }
+    .chat-status { padding:0 16px 8px; }
+    .mobile-only { display:none; }
     .dashboard { padding-bottom:60px; }
     .dash-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding:46px 0 30px; }
     .dash-heading h1 { margin:7px 0 0; font-size:29px; font-weight:530; letter-spacing:-.04em; }
-    .demo-chip { padding:7px 9px; border:1px solid rgba(198,165,107,.2); border-radius:7px; color:#b8a47f; font-size:10px; }
     .dash-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
     .panel { padding:21px; border:1px solid var(--line); border-radius:14px; background:rgba(16,21,18,.75); }
     .panel.wide { grid-column:1/-1; }
@@ -224,8 +282,137 @@
       .row-actions { gap:5px; }
       .mini-btn { padding:0 8px; }
     }
+    @media (max-width:680px) {
+      .workspace-shell { width:min(100% - 34px, 1120px); }
+      .profile-form { grid-template-columns:1fr; }
+      .chat-layout { width:calc(100% - 24px); margin:10px auto 12px; grid-template-columns:1fr; }
+      .chat-layout.conversation-open .chat-sidebar { display:none; }
+      .chat-layout:not(.conversation-open) .chat-panel { display:none; }
+      .mobile-only { display:inline-flex; }
+      .chat-topbar { padding:0 13px; }
+      .chat-title { gap:8px; }
+      .chat-title strong { font-size:11px; }
+      .status-pill { max-width:145px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+      .messages { padding:14px; }
+    }
+
+    .admin-link { z-index:2; }
+    .chat-main { padding-top:12px; }
+    #loadOlder { align-self:center; margin:8px 0; }
+    #messageForm[hidden] { display:none; }
+    .message time { color:var(--quiet); font-size:9px; }
+    .data-row { flex-wrap:wrap; }
+    @media (max-width:680px) { .data-row { align-items:flex-start; } .row-actions { flex-wrap:wrap; justify-content:flex-end; } .chat-topbar { padding:0 12px; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+
+    /* Final responsive and interaction polish. Keep the existing visual system,
+       while letting short screens, keyboards, and safe areas use the viewport. */
+    html { min-height:100%; scroll-padding:16px; }
+    body { min-width:320px; overflow-x:clip; }
+    button, input, textarea { touch-action:manipulation; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline:2px solid var(--green-bright); outline-offset:3px;
+    }
+    button:disabled { cursor:wait; opacity:.58; }
+    .view { min-height:100vh; min-height:100dvh; }
+    .entry-view {
+      overflow-y:auto; padding:clamp(24px, 6vh, 64px) max(16px, env(safe-area-inset-right))
+        max(64px, calc(34px + env(safe-area-inset-bottom))) max(16px, env(safe-area-inset-left));
+    }
+    .entry-wrap { margin:auto; }
+    .entry-card { width:100%; }
+    .field input, .invite-controls input, .workspace-search input, .profile-form input, .composer textarea {
+      font-size:16px; /* prevents iOS zooming the page when an input is focused */
+    }
+    .primary-btn, .secondary-btn, .quiet-btn, .danger-btn, .nav-btn, .text-btn, .close-btn { min-height:44px; }
+    .text-btn { padding:8px 6px; }
+    .admin-link { bottom:max(12px, env(safe-area-inset-bottom)); min-height:44px; }
+    .page-shell, .workspace-shell { width:min(100% - 48px, 1120px); }
+    .dashboard { padding-bottom:max(32px, env(safe-area-inset-bottom)); }
+    .dash-heading > div, .panel, .panel-head, .data-row, .row-main { min-width:0; }
+    .dash-heading h1, .row-main strong, .panel-head h2, .request-card strong { overflow-wrap:anywhere; }
+    .data-row { align-items:flex-start; }
+    .row-actions { max-width:100%; flex-wrap:wrap; }
+    .mini-btn { min-height:38px; white-space:normal; }
+    .empty-line { line-height:1.55; }
+    .modal-backdrop {
+      overflow-y:auto; align-items:flex-start; justify-content:center;
+      padding:max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      overscroll-behavior:contain;
+    }
+    .modal { max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y:auto; margin:auto 0; }
+    .chat-shell { height:100vh; height:100dvh; min-height:0; padding-bottom:env(safe-area-inset-bottom); }
+    .chat-topbar { padding-left:max(20px, env(safe-area-inset-left)); padding-right:max(20px, env(safe-area-inset-right)); }
+    .chat-title, .topbar-right { min-width:0; }
+    .chat-title > div { min-width:0; }
+    .chat-title small, .chat-subtitle { max-width:55vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .chat-main { min-height:0; padding-top:10px; }
+    .messages { min-height:0; overscroll-behavior:contain; overflow-wrap:anywhere; }
+    .message { min-width:0; }
+    .message-meta { flex-wrap:wrap; }
+    .bubble { overflow-wrap:anywhere; word-break:break-word; }
+    #messageList:empty::before {
+      content:"No messages yet. Start your private conversation."; display:block; margin:auto;
+      max-width:260px; color:var(--quiet); font-size:12px; line-height:1.6; text-align:center;
+    }
+    .composer { flex:0 0 auto; padding-bottom:max(12px, env(safe-area-inset-bottom)); }
+    .composer textarea { max-height:min(130px, 22dvh); resize:none; overflow-y:auto; }
+    .chat-status { flex:0 0 auto; }
+    .security-notice { line-height:1.45; }
+    .status-pill, .count, .request-indicator { flex-shrink:0; }
+    @media (max-width:680px) {
+      .page-shell, .workspace-shell { width:calc(100% - 32px); }
+      .topbar { gap:10px; }
+      .topbar-right { gap:7px; }
+      .dash-heading { align-items:flex-start; flex-direction:column; gap:12px; padding:28px 0 18px; }
+      .dash-grid { gap:12px; }
+      .panel { padding:clamp(14px, 4vw, 19px); }
+      .data-row { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+      .row-actions { justify-content:flex-start; }
+      .mini-btn { flex:1 1 auto; }
+      .invite-controls { grid-template-columns:minmax(0,1fr) minmax(88px,.55fr); }
+      .lobby-main { width:100%; padding:clamp(32px, 9vh, 56px) 0 max(36px, env(safe-area-inset-bottom)); }
+      .chat-shell { padding-bottom:0; }
+      .chat-topbar { flex-basis:60px; padding-left:max(12px, env(safe-area-inset-left)); padding-right:max(12px, env(safe-area-inset-right)); }
+      .chat-main { width:calc(100% - 24px); padding-top:8px; }
+      .chat-identity { max-width:27vw; }
+      .composer { margin:0 8px; gap:8px; padding-top:9px; }
+      .composer textarea { min-height:44px; padding:11px 12px; }
+      .composer .primary-btn { flex:0 0 46px; }
+      .messages { padding:12px 8px; }
+      .message { max-width:92%; }
+      .security-notice { margin-bottom:7px; padding:7px 9px; }
+      .modal { width:min(100%, 430px); padding:clamp(18px, 5vw, 25px); }
+    }
+    @media (max-width:380px) {
+      .entry-view { padding-top:20px; }
+      .entry-brand { margin-bottom:20px; }
+      .entry-card { padding:23px 18px 20px; }
+      .entry-card h1 { font-size:clamp(22px, 7vw, 25px); }
+      .status-pill { max-width:44vw; }
+      .chat-title { gap:6px; }
+      .room-icon { width:31px; height:31px; flex:0 0 31px; }
+      .chat-title strong { font-size:10px; }
+      .chat-title small { font-size:9px; }
+      .nav-btn { padding:0 9px; }
+      .invite-controls { grid-template-columns:minmax(0,1fr) minmax(76px,.5fr); }
+    }
+    @media (max-height:560px) and (orientation:landscape) {
+      .entry-view { align-items:flex-start; padding-top:14px; padding-bottom:58px; }
+      .entry-brand { margin-bottom:12px; }
+      .entry-card { padding-top:18px; padding-bottom:16px; }
+      .entry-card h1 { margin-top:6px; font-size:22px; }
+      .subtitle { margin-bottom:15px; }
+      .field { margin-bottom:10px; }
+      .connection-status { margin-bottom:12px; }
+      .chat-topbar { flex-basis:52px; }
+      .chat-main { padding-top:5px; }
+      .security-notice { margin-bottom:5px; }
+      .composer { padding-top:6px; }
+      .modal-backdrop { align-items:flex-start; }
     }
   </style>
 </head>
@@ -233,288 +420,374 @@
   <div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 
   <main>
-    <!-- ENTRY VIEW: entry requires a backend-confirmed request outside demo mode. -->
     <section class="view entry-view active" id="entryView" aria-labelledby="entryTitle">
       <div class="entry-wrap">
-        <a class="brand entry-brand" href="#" aria-label="SATELLITE home" data-home>
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="1.7" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="8.7" ry="3.8" transform="rotate(-38 12 12)" stroke="currentColor" stroke-width="1.4"/><path d="m16.8 4.1 3.1-3.1L23 4.1l-3.1 3.1M4.1 16.8 1 19.9 4.1 23l3.1-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="brand-word">SATELLITE</span>
-        </a>
-        <form class="entry-card" id="entryForm" novalidate>
-          <div class="eyebrow">Private access</div>
-          <h1 id="entryTitle">Your space awaits.</h1>
+        <a class="brand entry-brand" href="#" aria-label="SATELLITE home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-word">SATELLITE</span></a>
+        <form class="entry-card" id="registerForm" novalidate>
+          <div class="eyebrow">Private access</div><h1 id="entryTitle">Your space awaits.</h1>
           <p class="subtitle">A private space. Only invited.</p>
-          <div class="connection-status" id="connectionStatus" role="status" aria-live="polite"><span class="dot"></span><span id="connectionText">Demo mode · Firebase is not configured</span></div>
-          <div class="field">
-            <label for="displayName">Display name</label>
-            <input id="displayName" name="displayName" type="text" placeholder="How should we know you?" autocomplete="nickname" maxlength="32" required aria-describedby="entryStatus">
-          </div>
-          <div class="field">
-            <label for="inviteCode">Secret invite code</label>
-            <div class="input-wrap">
-              <input id="inviteCode" name="inviteCode" type="password" placeholder="Enter your invitation" autocomplete="off" maxlength="64" required aria-describedby="entryStatus">
-              <button class="visibility-toggle" id="toggleInvite" type="button" aria-label="Show invite code" aria-pressed="false">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
-              </button>
-            </div>
-          </div>
-          <button class="primary-btn" type="submit">Enter Satellite <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <p class="form-status" id="entryStatus" role="status" aria-live="polite"></p>
-          <div class="card-foot">A quiet space. By invitation only.</div>
+          <div class="connection-status" id="connectionStatus" role="status"><span class="dot"></span><span id="connectionText">Connecting to Firebase…</span></div>
+          <div class="field"><label for="registerInviteCode">Invite Code</label><input id="registerInviteCode" maxlength="8" autocomplete="off" autocapitalize="characters" required></div>
+          <div class="field"><label for="registerUsername">Username</label><input id="registerUsername" maxlength="24" minlength="3" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+          <div class="field"><label for="registerPassword">Password</label><input id="registerPassword" type="password" minlength="6" autocomplete="new-password" required></div>
+          <button class="primary-btn" type="submit">Request Approval</button><p class="form-status" id="entryStatus" role="status" aria-live="polite"></p>
+          <div class="card-foot">Your request goes privately to Harsh.</div>
+          <button class="text-btn" id="showVisitorLogin" type="button" style="display:block;margin:14px auto 0">Already registered? Log in</button>
+        </form>
+        <form class="entry-card" id="loginForm" novalidate hidden>
+          <div class="eyebrow">Private access</div><h1>Welcome back.</h1><p class="subtitle">Sign in with your visitor account.</p>
+          <div class="field"><label for="loginUsername">Username</label><input id="loginUsername" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+          <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+          <button class="primary-btn" type="submit">Log in</button><p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
+          <button class="text-btn" id="showVisitorRegistration" type="button" style="display:block;margin:14px auto 0">Request approval with an invite</button>
         </form>
       </div>
+  <button class="admin-link" id="openAdmin" type="button" aria-haspopup="dialog" aria-controls="adminModal">Owner access</button>
     </section>
 
-    <!-- WAITING LOBBY VIEW: authenticated user sees their own request status. -->
-    <section class="view" id="lobbyView" aria-labelledby="lobbyTitle">
-      <div class="page-shell" style="display:flex;flex-direction:column;flex:1">
-        <header class="topbar">
-          <a class="brand" href="#" data-home><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="1.7" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="8.7" ry="3.8" transform="rotate(-38 12 12)" stroke="currentColor" stroke-width="1.4"/><path d="m16.8 4.1 3.1-3.1L23 4.1l-3.1 3.1M4.1 16.8 1 19.9 4.1 23l3.1-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-word">SATELLITE</span></a>
-          <div class="topbar-right"><span class="topbar-user" id="lobbyName">Guest</span><span class="status-pill"><span class="request-indicator" id="lobbyDot"></span><span id="lobbyBadge">Pending request</span></span></div>
-        </header>
-        <div class="lobby-main">
-          <div class="waiting-orbit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2m5-2a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="eyebrow">You’re almost in</div>
-          <h1 id="lobbyTitle">Waiting for Host Authorization</h1>
-          <p id="lobbyDescription">Your access is pending approval. Keep this page open and you can see the host’s decision here.</p>
-          <div class="request-card"><div><strong>Access request</strong><span id="lobbyStatus">No request has been submitted.</span></div><span class="request-indicator" id="requestDot" aria-label="Request status"></span></div>
-          <button class="secondary-btn" id="openChatPreview" type="button" hidden>Open chat preview · demo</button>
-          <button class="secondary-btn" id="leaveLobby" type="button">Leave</button>
-          <p class="lobby-note" style="margin-top:18px">You can return to the entry screen at any time.</p>
-        </div>
-      </div>
-    </section>
+    <section class="view" id="lobbyView" aria-labelledby="lobbyTitle"><div class="page-shell" style="display:flex;flex-direction:column;flex:1"><header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span class="brand-word">SATELLITE</span></a><span class="status-pill"><span class="request-indicator"></span><span id="lobbyBadge">Request pending</span></span></header><div class="lobby-main"><div class="waiting-orbit" aria-hidden="true">◷</div><div class="eyebrow">Private access</div><h1 id="lobbyTitle">Waiting for Host Authorization</h1><p id="lobbyDescription">Your request is visible only to the owner. You will see the decision here.</p><div class="request-card"><div><strong id="visitorIdentity">Visitor identity</strong><span id="lobbyStatus">Your request is awaiting review.</span></div><span class="request-indicator" aria-hidden="true"></span></div><button class="primary-btn" id="openMyChat" type="button" hidden>Message Harsh</button><button class="secondary-btn" id="leaveLobby" type="button" style="margin-top:10px">Update username</button><button class="quiet-btn" id="visitorLogout" type="button" style="margin:10px auto 0">Log out</button><p class="lobby-note" style="margin-top:18px">Your Firebase visitor account is saved for this username and password. Log out and sign in again to return. Your private conversation is only between you and Harsh.</p></div></div></section>
 
-    <!-- CHAT VIEW: static sample messages and inert composer. -->
-    <section class="view" id="chatView" aria-label="Chat preview">
-      <div class="chat-shell">
-        <header class="topbar chat-topbar">
-          <div class="chat-title"><span class="room-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="1.7" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="8.7" ry="3.8" transform="rotate(-38 12 12)" stroke="currentColor" stroke-width="1.4"/><path d="m16.8 4.1 3.1-3.1L23 4.1l-3.1 3.1M4.1 16.8 1 19.9 4.1 23l3.1-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>SATELLITE</strong><small><span class="dot"></span>Private room · demo</small></div></div>
-          <div class="topbar-right"><span class="status-pill"><span class="dot"></span>Online status preview</span></div>
-        </header>
-        <div class="chat-main">
-          <div class="chat-date">TODAY · DEMO</div>
-          <div class="demo-banner">Static preview — messages are sample content and are not sent or saved.</div>
-          <button class="secondary-btn" id="backToLobby" type="button" style="align-self:flex-start;margin-bottom:14px">Back to request status</button>
-          <div class="messages" aria-label="Sample messages">
-            <article class="message"><div class="message-meta"><strong>Mira</strong><time>10:24</time></div><div class="bubble">Glad we finally have a quiet corner for this.</div></article>
-            <article class="message mine"><div class="message-meta"><strong>You</strong><time>10:26</time></div><div class="bubble">Same here. The place already feels a little calmer.</div></article>
-            <article class="message"><div class="message-meta"><strong>Jonah</strong><time>10:28</time></div><div class="bubble">That was the idea. Good to have everyone here.</div></article>
-            <article class="message mine"><div class="message-meta"><strong>You</strong><time>10:29</time></div><div class="bubble">Looking forward to it.</div></article>
-          </div>
-          <form class="composer" id="demoComposer"><input type="text" aria-label="Demo message" placeholder="Messages are disabled in this preview" disabled><button class="primary-btn" type="submit" aria-label="Send demo message" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7.4 18-3.8-7.8L2 9.4 21 3Zm0 0L9.8 13.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
-        </div>
-      </div>
-    </section>
+    <section class="view" id="adminView" aria-label="Owner dashboard"><div class="workspace-shell dashboard"><header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span class="brand-word">SATELLITE</span></a><div class="topbar-right"><span class="topbar-user">Owner · Harsh</span><button class="quiet-btn" id="adminLogout" type="button">Log out</button></div></header>
+      <div class="dash-heading"><div><div class="eyebrow">Owner dashboard</div><h1>Private visitor inbox</h1></div><span class="status-pill"><span class="dot"></span>Owner session</span></div><p class="inline-status" id="adminStatus" role="status" aria-live="polite"></p>
+      <div class="dash-grid">
+        <section class="panel wide"><div class="panel-head"><h2>Invite codes</h2><span class="count" id="inviteCount"></span></div><form class="invite-controls" id="inviteForm"><label>Expires in days<input id="inviteDays" type="number" min="1" max="365" value="7" required></label><label>Uses<input id="inviteUses" type="number" min="1" max="1000" value="1" required></label><button class="primary-btn" type="submit">Generate invite</button></form><p class="inline-status" id="newInvite" aria-live="polite"></p><div class="data-list" id="inviteList"></div></section>
+        <section class="panel wide"><div class="panel-head"><h2>Pending requests</h2><span class="count" id="pendingCount"></span></div><div class="data-list" id="pendingList"></div></section>
+        <section class="panel wide"><div class="panel-head"><h2>Visitors</h2><span class="count" id="visitorCount"></span></div><div class="data-list" id="visitorList"></div></section>
+      </div></div></section>
 
+    <section class="view" id="chatView" aria-label="Private conversation"><div class="chat-shell"><header class="topbar chat-topbar"><div class="chat-title"><span class="room-icon" aria-hidden="true">✦</span><div><strong>SATELLITE · PRIVATE</strong><small><span class="dot"></span><span id="chatSubtitle">Harsh · owner conversation</span></small></div></div><div class="topbar-right"><span class="status-pill" id="chatIdentity"></span><button class="nav-btn" id="visitorAccountFromChat" type="button" hidden>Account</button><button class="nav-btn" id="chatBack" type="button">Back</button></div></header><div class="chat-main"><div class="security-notice">Messages are stored by SATELLITE. They are not end-to-end encrypted.</div><button class="text-btn" id="loadOlder" type="button" hidden>Load older messages</button><div class="messages" id="messageList" role="log" aria-live="polite" aria-relevant="additions text"></div><p class="workspace-status chat-status" id="chatStatus" role="status" aria-live="polite"></p><form class="composer" id="messageForm"><textarea id="messageInput" maxlength="2000" rows="1" aria-label="Message" placeholder="Write a private message…" required></textarea><button class="primary-btn" id="sendMessageButton" type="submit" aria-label="Send message">➤</button></form></div></div></section>
   </main>
 
+  <div class="modal-backdrop" id="adminModal" role="presentation" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="modal-head"><div><div class="eyebrow">Owner authentication</div><h2 id="adminTitle">Owner access</h2><p>Sign in with the protected Firebase Email/Password owner account.</p></div><button class="close-btn" id="closeAdmin" type="button" aria-label="Close">×</button></div><form id="adminForm"><div class="field"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div><button class="primary-btn" type="submit">Sign in</button><p class="form-status" id="adminLoginStatus" role="status" aria-live="polite"></p></form></section></div>
+  <div class="modal-backdrop" id="usernameModal" role="presentation" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="usernameModalTitle"><div class="modal-head"><div><div class="eyebrow">Visitor account</div><h2 id="usernameModalTitle">Choose your username</h2><p>Your existing visitor identity and private conversation will be preserved.</p></div><button class="close-btn" id="closeUsernameModal" type="button" aria-label="Close">×</button></div><form id="usernameMigrationForm"><div class="field"><label for="migrationUsername">Username</label><input id="migrationUsername" maxlength="24" minlength="3" autocomplete="username" autocapitalize="none" required></div><div class="field"><label for="migrationPassword">Password</label><input id="migrationPassword" type="password" minlength="6" autocomplete="new-password" required></div><button class="primary-btn" type="submit">Save username</button><p class="form-status" id="migrationStatus" role="status" aria-live="polite"></p></form></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module">
-    /** SATELLITE / ORBIT browser foundation.
-     * Invite validation and admin operations are trusted Worker responsibilities.
-     * This page only creates anonymous Firebase sessions and submits requests.
-     */
-    const FIREBASE_CONFIG = {
+    // Firebase browser SDK holds member identity; all access decisions and writes go through the Worker.
+    const PRODUCTION_FIREBASE_CONFIG = Object.freeze({
       apiKey: 'AIzaSyCUJiMPTtsU_jm4RB1cKJKbpQtraqAd6Nc',
       authDomain: 'satellite-1c53c.firebaseapp.com',
       databaseURL: 'https://satellite-1c53c-default-rtdb.asia-southeast1.firebasedatabase.app',
       projectId: 'satellite-1c53c',
       appId: '1:1040749823728:web:960aa3f2f2bcf2e20ca435'
-    };
-    const TRUSTED_BACKEND = {
-      workerBaseUrl: 'https://satellite-backend.xyzhere244.workers.dev'
-    };
-    const views = {
-      entry: document.getElementById('entryView'),
-      lobby: document.getElementById('lobbyView'),
-      chat: document.getElementById('chatView')
-    };
-    const entryForm = document.getElementById('entryForm');
-    const entryStatus = document.getElementById('entryStatus');
-    const displayName = document.getElementById('displayName');
-    const inviteCode = document.getElementById('inviteCode');
-    const connectionStatus = document.getElementById('connectionStatus');
-    const connectionText = document.getElementById('connectionText');
-    const configIsPlaceholder = Object.values(FIREBASE_CONFIG).some(value => !value || value.includes('YOUR_'));
-    let firebaseApi = null;
-    let firebaseApp = null;
-    let auth = null;
-    let database = null;
-    let firebaseState = configIsPlaceholder ? 'demo' : 'starting';
-    let requestStatusUnsubscribe = null;
+    });
+    const PRODUCTION_WORKER_URL = 'https://satellite-backend.xyzhere244.workers.dev';
 
-    function showView(viewName) {
-      const nextView = views[viewName];
-      if (!nextView) return;
-      Object.entries(views).forEach(([name, view]) => {
-        const active = name === viewName;
-        view.classList.toggle('active', active);
-        view.setAttribute('aria-hidden', String(!active));
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    /* Production-only frontend configuration. */
+    const FIREBASE_CONFIG = PRODUCTION_FIREBASE_CONFIG;
+    const WORKER_URL = PRODUCTION_WORKER_URL;
+    
+    const SDK = 'https://www.gstatic.com/firebasejs/10.12.5/';
+    const $ = id => document.getElementById(id);
+    const views = { entry: $('entryView'), lobby: $('lobbyView'), admin: $('adminView'), chat: $('chatView') };
+    let fb, app, auth, db, currentUser = null, currentUserMode = null;
+    let requestUnsubscribe = null, messageUnsubscribe = null, messageGeneration = 0;
+    let activeConversation = null, activeVisitorUid = null, historyCursor = null, hasOlder = false;
+    let messagesByKey = new Map();
+    const modalReturnFocus = new Map();
+
+    function showView(name) {
+      Object.entries(views).forEach(([key, view]) => { const active = key === name; view.classList.toggle('active', active); view.setAttribute('aria-hidden', String(!active)); });
     }
-    function setStatus(element, message, kind = '') {
-      element.textContent = message;
-      element.classList.remove('error', 'success');
-      if (kind) element.classList.add(kind);
+    function openModal(id, focusId) {
+      const modal = $(id); modalReturnFocus.set(id, document.activeElement);
+      modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => $(focusId)?.focus());
     }
-    function setConnection(message, kind = '') {
-      connectionText.textContent = message;
-      connectionStatus.classList.remove('connected', 'error');
-      if (kind) connectionStatus.classList.add(kind);
+    function closeModal(id, restoreFocus = true) {
+      const modal = $(id); modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+      if (restoreFocus) modalReturnFocus.get(id)?.focus();
+      modalReturnFocus.delete(id);
     }
-    function friendlyError(error) {
-      const code = error?.backendCode || error?.code || '';
-      if (error instanceof TypeError || code.includes('network') || !navigator.onLine) return 'Network connection failed. Check your connection and try again.';
-      if (code === 'INVALID_INVITE') return 'That invite code is invalid.';
-      if (code === 'INVITE_EXPIRED') return 'That invite code has expired.';
-      if (code === 'INVITE_REVOKED') return 'That invite code has been revoked.';
-      if (code === 'INVITE_EXHAUSTED') return 'That invite code has reached its maximum uses.';
-      if (code === 'ALREADY_SUBMITTED') return 'An access request already exists for this account.';
-      if (code === 'ORIGIN_DENIED') return 'This site origin is not configured for the Worker yet.';
-      if (code === 'RATE_LIMITED') return 'Too many attempts. Wait a little and try again.';
-      if (code.includes('permission-denied')) return 'Access denied. Check Firebase Realtime Database rules.';
-      if (code === 'CONFIGURATION') return 'The trusted service is not fully configured yet.';
-      return error?.message || 'The request could not be completed. Check setup and try again.';
+    document.addEventListener('keydown', event => {
+      const modal = [...document.querySelectorAll('.modal-backdrop.open')].at(-1);
+      if (!modal) return;
+      if (event.key === 'Escape') { event.preventDefault(); closeModal(modal.id); return; }
+      if (event.key !== 'Tab') return;
+      const focusable = [...modal.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter(element => element.getClientRects().length);
+      if (!focusable.length) { event.preventDefault(); return; }
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    });
+    function setStatus(id, message, kind = '') { const el = $(id); el.textContent = message || ''; el.className = el.className.replace(/\b(error|success)\b/g, '').trim(); if (kind) el.classList.add(kind); }
+    function reportConnection(message, connected = false) { $('connectionText').textContent = message; $('connectionStatus').classList.toggle('connected', connected); $('connectionStatus').classList.toggle('error', !connected); }
+    function friendly(error) {
+      const code = error?.code || '';
+      const map = { INVALID_INVITE:'That invitation is invalid.', INVITE_EXPIRED:'That invitation has expired.', INVITE_REVOKED:'That invitation has been revoked.', INVITE_EXHAUSTED:'That invitation has already been used.', INVALID_USERNAME:'Use 3–24 letters, numbers, or underscores; begin with a letter.', USERNAME_TAKEN:'That username is unavailable. Choose another.', LOGIN_FAILED:'Username or password was not accepted.', ACCESS_REVOKED:'This account no longer has access.', VISITOR_NOT_ACTIVE:'Access is not active.', ADMIN_REQUIRED:'Owner access is required for that action.', OWNER_REQUIRED:'Owner access is required.', RATE_LIMITED:'Too many attempts. Please wait and try again.', ORIGIN_DENIED:'This site is not configured for the backend.', DATABASE_UNAVAILABLE:'The service is temporarily unavailable.', DATABASE_AUTH_FAILURE:'The database service could not authorize the Worker.' };
+      const message=map[code] || error?.message || 'The request could not be completed.';
+      const diagnostics=[error?.endpoint,error?.httpStatus?'HTTP '+error.httpStatus:'',code].filter(Boolean).join(' · ');
+      return diagnostics?message+' ('+diagnostics+')':message;
     }
-    async function initializeFirebase() {
-      if (configIsPlaceholder) {
-        firebaseState = 'demo';
-        setConnection('Demo mode · Firebase is not configured');
-        setStatus(entryStatus, 'Demo mode: no invitation is checked and no request is sent.');
-        return;
-      }
-      setConnection('Connecting to Firebase…');
-      setStatus(entryStatus, 'Connecting to the invite service…');
-      try {
-        const version = '13.4.0';
-        const [appSdk, authSdk, databaseSdk] = await Promise.all([
-          import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
-          import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`),
-          import(`https://www.gstatic.com/firebasejs/${version}/firebase-database.js`)
-        ]);
-        firebaseApi = { ...appSdk, ...authSdk, ...databaseSdk };
-        firebaseApp = firebaseApi.initializeApp(FIREBASE_CONFIG);
-        auth = firebaseApi.getAuth(firebaseApp);
-        database = firebaseApi.getDatabase(firebaseApp);
-        firebaseState = 'ready';
-        setStatus(entryStatus, 'Invites are checked securely. Valid requests wait for host approval.');
-        setConnection('Firebase initialized · checking connection', 'connected');
-        firebaseApi.onValue(firebaseApi.ref(database, '.info/connected'), snapshot => {
-          setConnection(snapshot.val() ? 'Firebase connected' : 'Firebase initialized · database offline', snapshot.val() ? 'connected' : '');
-        }, () => setConnection('Firebase database unavailable', 'error'));
-        firebaseApi.onAuthStateChanged(auth, user => {
-          if (user?.isAnonymous) listenToOwnRequest(user.uid, true);
-        });
-      } catch (error) {
-        console.error('Firebase initialization failed:', error);
-        firebaseState = 'error';
-        setConnection('Firebase initialization failed', 'error');
-        setStatus(entryStatus, 'Firebase setup or network failed. Check the configuration and reload.', 'error');
-      }
-    }
-    function backendUrl(endpoint) {
-      return `${TRUSTED_BACKEND.workerBaseUrl.replace(/\/$/, '')}/${endpoint}`;
-    }
-    async function callWorker(endpoint, body = {}) {
-      if (!auth?.currentUser) throw new Error('Anonymous sign-in is required.');
+    async function callWorker(action, body = {}) {
+      if (!auth?.currentUser) throw new Error('Sign in before continuing.');
       const token = await auth.currentUser.getIdToken();
       let response;
-      try {
-        response = await fetch(backendUrl(endpoint), {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-          body: JSON.stringify(body)
-        });
-      } catch {
-        throw Object.assign(new Error('The trusted backend could not be reached.'), { backendCode: 'NETWORK_ERROR' });
-      }
+      try { response=await fetch(`${WORKER_URL}/${action}`, { method:'POST', headers:{'content-type':'application/json', authorization:`Bearer ${token}`}, body:JSON.stringify(body) }); }
+      catch(cause){const error=new Error('Could not reach the SATELLITE service.');error.code='WORKER_UNREACHABLE';error.endpoint=action;error.cause=cause;throw error;}
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw Object.assign(new Error(result.message || 'The trusted backend rejected the request.'), { backendCode: result.code || 'BACKEND_ERROR', status: response.status });
+      if (!response.ok) { const error = new Error(result.message || 'The service could not complete the request.'); error.code = result.code; error.endpoint=action; error.httpStatus=response.status; throw error; }
       return result;
     }
-    function formatTimestamp(value) {
-      const date = new Date(value);
-      return Number.isNaN(date.getTime()) ? 'Time unavailable' : date.toLocaleString();
+    async function callPublicWorker(action, body = {}) {
+      let response;
+      try { response=await fetch(`${WORKER_URL}/${action}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}); }
+      catch(cause){const error=new Error('Could not reach the SATELLITE service.');error.code='WORKER_UNREACHABLE';error.endpoint=action;error.cause=cause;throw error;}
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok){const error=new Error(result.message||'The service is temporarily unavailable.');error.code=result.code;error.endpoint=action;error.httpStatus=response.status;throw error;}
+      return result;
     }
-    function renderRequestStatus(request) {
-      if (!request) return;
-      const status = request.status || 'pending';
-      document.getElementById('lobbyName').textContent = request.displayName || 'Member';
-      document.getElementById('lobbyStatus').textContent = `${status[0].toUpperCase()}${status.slice(1)} · submitted ${formatTimestamp(request.createdAt)}${request.reviewedAt ? ` · reviewed ${formatTimestamp(request.reviewedAt)}` : ''}`;
-      document.getElementById('lobbyBadge').textContent = `${status[0].toUpperCase()}${status.slice(1)} request`;
-      document.getElementById('lobbyTitle').textContent = status === 'approved' ? 'Your access is approved' : status === 'rejected' ? 'Request not approved' : 'Waiting for Host Authorization';
-      document.getElementById('lobbyDescription').textContent = status === 'approved'
-        ? 'A host approved your request. The chat experience remains a static preview in this release.'
-        : status === 'rejected' ? 'A host declined this access request. Contact your inviter if you think this was a mistake.'
-          : 'Your access is pending approval. Keep this page open and you can see the host’s decision here.';
-      document.getElementById('openChatPreview').hidden = status !== 'approved';
-      const color = status === 'approved' ? '#8db497' : status === 'rejected' ? '#c77f78' : '#c6a56b';
-      document.getElementById('requestDot').style.background = color;
-      document.getElementById('lobbyDot').style.background = color;
+    function stopRequestListener() { if (requestUnsubscribe) requestUnsubscribe(); requestUnsubscribe = null; }
+    function stopMessageListener() { messageGeneration++; if (messageUnsubscribe) messageUnsubscribe(); messageUnsubscribe = null; }
+    function resetMessageView() { messagesByKey = new Map(); $('messageList').replaceChildren(); $('loadOlder').hidden = true; historyCursor = null; hasOlder = false; }
+    function safeText(value) { return String(value ?? ''); }
+    function hasPasswordAccount(user=auth?.currentUser) { return !!user?.providerData?.some(item=>item.providerId==='password'); }
+    function setEntryMode(mode) {
+      const registration=mode!=='login'; $('registerForm').hidden=!registration; $('loginForm').hidden=registration;
+      if(registration) $('registerInviteCode').focus(); else $('loginUsername').focus();
     }
-    function listenToOwnRequest(uid, restoreLobby = false) {
-      if (requestStatusUnsubscribe) requestStatusUnsubscribe();
-      // Rules restrict this listener to pendingRequests/{the authenticated UID}.
-      requestStatusUnsubscribe = firebaseApi.onValue(firebaseApi.ref(database, `satelliteAccess/pendingRequests/${uid}`), snapshot => {
-        const request = snapshot.val();
-        if (!request) return;
-        renderRequestStatus(request);
-        if (restoreLobby && views.entry.classList.contains('active')) showView('lobby');
-      }, error => {
-        setStatus(entryStatus, friendlyError(error), 'error');
-        document.getElementById('lobbyStatus').textContent = 'Could not load request status. Check your connection.';
-      });
-    }
-    async function handleEntrySubmit(event) {
+    function validUsername(value) { return /^[A-Za-z][A-Za-z0-9_]{2,23}$/.test(String(value||'').trim()) && !['admin','administrator','harsh','satellite','support','owner','system'].includes(String(value||'').trim().toLowerCase()); }
+
+    async function submitRegistration(event) {
       event.preventDefault();
-      const name = displayName.value.trim();
-      const code = inviteCode.value.trim();
-      if (!name || !code) {
-        setStatus(entryStatus, 'Enter both your display name and invite code to continue.', 'error');
-        (!name ? displayName : inviteCode).focus();
-        return;
-      }
-      if (firebaseState === 'demo') {
-        setStatus(entryStatus, 'Demo mode: Firebase is not configured. No invitation was checked and no request was sent.', 'error');
-        return;
-      }
-      if (firebaseState !== 'ready') {
-        setStatus(entryStatus, 'Firebase is still connecting or unavailable. Try again when the connection is ready.', 'error');
-        return;
-      }
-      const submitButton = entryForm.querySelector('button[type="submit"]');
-      submitButton.disabled = true;
-      setStatus(entryStatus, 'Creating a private session and checking your invitation…');
+      const username=$('registerUsername').value.trim(), inviteCode=$('registerInviteCode').value.trim().toUpperCase(), password=$('registerPassword').value;
+      if(!/^[A-Z0-9]{8}$/.test(inviteCode))return setStatus('entryStatus','Enter the 8-character invitation from Harsh.','error');
+      if(!validUsername(username))return setStatus('entryStatus','Username must be 3–24 characters, start with a letter, and use only letters, numbers, or underscores.','error');
+      if(password.length<6)return setStatus('entryStatus','Password must be at least 6 characters.','error');
       try {
-        if (!auth.currentUser) await firebaseApi.signInAnonymously(auth);
-        const result = await callWorker('requestAccess', { displayName: name, inviteCode: code });
-        if (result.status !== 'pending') throw new Error('The Worker did not confirm a pending request.');
-        listenToOwnRequest(auth.currentUser.uid);
-        document.getElementById('lobbyName').textContent = name;
-        document.getElementById('lobbyStatus').textContent = `Pending · submitted ${formatTimestamp(result.createdAt)}`;
-        showView('lobby');
-        setStatus(entryStatus, 'Request created. Follow its status in the waiting lobby.', 'success');
-      } catch (error) {
-        console.warn('Access request failed:', error);
-        setStatus(entryStatus, friendlyError(error), 'error');
-      } finally { submitButton.disabled = false; }
+        setStatus('entryStatus','Securing your username and invitation…');
+        if(!auth.currentUser)await fb.signInAnonymously(auth);
+        const reservation=await callWorker('reserveUsername',{username,inviteCode});
+        if(!hasPasswordAccount()){
+          const credential=fb.EmailAuthProvider.credential(reservation.authEmail,password);
+          await fb.linkWithCredential(auth.currentUser,credential);
+        }
+        currentUser=auth.currentUser;
+        const result=await callWorker('requestAccess',{username,inviteCode});
+        currentUserMode='visitor'; $('visitorIdentity').textContent=`@${result.username||username}`;
+        $('registerPassword').value=''; $('registerInviteCode').value='';
+        setStatus('lobbyStatus','Your request is awaiting owner review.'); $('lobbyBadge').textContent='Request pending';
+        listenForRequest(currentUser.uid); showView('lobby');
+      } catch(error){$('registerPassword').value='';setStatus('entryStatus',friendly(error),'error');}
     }
-    entryForm.addEventListener('submit', handleEntrySubmit);
-    document.getElementById('openChatPreview').addEventListener('click', () => showView('chat'));
-    document.getElementById('backToLobby').addEventListener('click', () => showView('lobby'));
-    document.getElementById('leaveLobby').addEventListener('click', () => showView('entry'));
-    document.getElementById('toggleInvite').addEventListener('click', event => {
-      const button = event.currentTarget;
-      const showing = inviteCode.type === 'text';
-      inviteCode.type = showing ? 'password' : 'text';
-      button.setAttribute('aria-pressed', String(!showing));
-      button.setAttribute('aria-label', showing ? 'Show invite code' : 'Hide invite code');
-    });
-    document.querySelectorAll('[data-home]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); showView('entry'); }));
-    document.getElementById('demoComposer').addEventListener('submit', event => event.preventDefault());
-    initializeFirebase();
+    async function submitVisitorLogin(event) {
+      event.preventDefault();
+      const username=$('loginUsername').value.trim(), password=$('loginPassword').value;
+      if(!validUsername(username))return setStatus('loginStatus','Enter your username and password.','error');
+      setStatus('loginStatus','Signing in…');
+      try {
+        const lookup=await callPublicWorker('resolveUsername',{username});
+        if(!lookup.authEmail)throw new Error('Username or password was not accepted.');
+        await fb.signInWithEmailAndPassword(auth,lookup.authEmail,password);
+        $('loginPassword').value='';
+      } catch(error){$('loginPassword').value='';setStatus('loginStatus','Username or password was not accepted.','error');}
+    }
+    function openUsernameMigration() {
+      if(!auth.currentUser?.isAnonymous)return;
+      openModal('usernameModal','migrationUsername');
+    }
+    async function completeLegacyUsername(event) {
+      event.preventDefault();
+      const username=$('migrationUsername').value.trim(),password=$('migrationPassword').value;
+      if(!validUsername(username))return setStatus('migrationStatus','Username must be 3–24 characters, start with a letter, and use only letters, numbers, or underscores.','error');
+      if(password.length<6)return setStatus('migrationStatus','Password must be at least 6 characters.','error');
+      try {
+        const reservation=await callWorker('reserveUsername',{username});
+        if(!hasPasswordAccount())await fb.linkWithCredential(auth.currentUser,fb.EmailAuthProvider.credential(reservation.authEmail,password));
+        const result=await callWorker('completeUsername',{username});
+        $('migrationPassword').value=''; closeModal('usernameModal',false);
+        $('visitorIdentity').textContent=`@${result.username}`; listenForRequest(auth.currentUser.uid);
+      } catch(error){$('migrationPassword').value='';setStatus('migrationStatus',friendly(error),'error');}
+    }
+    function listenForRequest(uid) {
+      stopRequestListener();
+      const ref = fb.ref(db, `satelliteAccess/pendingRequests/${uid}`);
+      requestUnsubscribe = fb.onValue(ref, snapshot => {
+        const request = snapshot.val(); if (!request) return;
+        $('visitorIdentity').textContent = request.username ? `@${request.username}` : (request.visitorIdentity || `VIS-${uid}`);
+        const status = request.status;
+        const approved=status==='approved'||status==='active', denied=status==='rejected';
+        $('lobbyBadge').textContent = approved ? 'Approved' : status === 'pending' ? 'Request pending' : denied ? 'Access denied' : status;
+        $('lobbyTitle').textContent = status === 'pending' ? 'Waiting for Host Authorization' : approved ? 'You are approved.' : denied ? 'Access denied.' : 'Access is unavailable';
+        $('lobbyDescription').textContent = status === 'pending' ? 'Your request is visible only to the owner. You will see the decision here.' : approved ? 'Your private conversation with Harsh is ready.' : denied ? 'Harsh has declined this request. Contact him if you believe this was a mistake.' : 'The owner has updated this request. This account cannot open the private conversation.';
+        $('lobbyStatus').textContent = status === 'pending' ? 'Your request is awaiting review.' : denied ? 'The owner rejected this request.' : `Request status: ${status}.`;
+        $('openMyChat').hidden = !approved;
+        $('leaveLobby').hidden = !!request.username;
+        $('visitorLogout').disabled=!!auth.currentUser?.isAnonymous;
+        $('visitorLogout').textContent=auth.currentUser?.isAnonymous?'Set username before logging out':'Log out';
+        if (approved && views.lobby.classList.contains('active')) openVisitorChat();
+        if (['blocked','removed','kicked'].includes(status)) $('openMyChat').hidden = true;
+      }, error => setStatus('lobbyStatus', friendly(error), 'error'));
+    }
+    async function openVisitorChat() {
+      if (!currentUser || currentUserMode !== 'visitor') return;
+      const generation = ++messageGeneration; if (messageUnsubscribe) messageUnsubscribe(); messageUnsubscribe = null;
+      resetMessageView(); setStatus('chatStatus', 'Opening your conversation…');
+      try {
+        const result = await callWorker('getMyConversation');
+        if (generation !== messageGeneration || !currentUser || currentUser.uid !== result.conversation.visitorUid) return;
+        activeConversation = result.conversation; activeVisitorUid = currentUser.uid;
+        $('chatIdentity').textContent = $('visitorIdentity').textContent || result.conversation.visitorUsername || result.conversation.visitorIdentity || `VIS-${currentUser.uid}`;
+        $('visitorAccountFromChat').hidden = !currentUser.isAnonymous;
+        $('chatSubtitle').textContent = 'Harsh · owner conversation'; $('messageForm').hidden = false;
+        const page = await callWorker('listMyMessages');
+        if (generation !== messageGeneration) return;
+        mergeMessages(page.messages); historyCursor = page.nextBefore; hasOlder = page.hasMore; $('loadOlder').hidden = !hasOlder;
+        subscribeToMessages(currentUser.uid, generation); showView('chat'); setStatus('chatStatus', 'Connected to your private conversation.');
+      } catch (error) { if (generation === messageGeneration) setStatus('chatStatus', friendly(error), 'error'); }
+    }
+    async function openOwnerChat(visitor) {
+      const generation = ++messageGeneration; if (messageUnsubscribe) messageUnsubscribe(); messageUnsubscribe = null;
+      resetMessageView(); activeConversation = null; activeVisitorUid = visitor.uid;
+      try {
+        setStatus('adminStatus', `Opening ${visitor.visitorIdentity}…`);
+        const result = await callWorker('getVisitorConversation', { visitorUid:visitor.uid });
+        if (generation !== messageGeneration || activeVisitorUid !== visitor.uid) return;
+        activeConversation = result.conversation; $('visitorAccountFromChat').hidden = true; $('chatIdentity').textContent = visitor.username ? `@${visitor.username}` : visitor.visitorIdentity;
+        $('chatSubtitle').textContent = `${visitor.username ? `@${visitor.username}` : visitor.displayName} · ${visitor.visitorIdentity}`; $('messageForm').hidden = result.visitorStatus !== 'active';
+        const page = await callWorker('listVisitorMessages', { visitorUid:visitor.uid });
+        if (generation !== messageGeneration || activeVisitorUid !== visitor.uid) return;
+        mergeMessages(page.messages); historyCursor = page.nextBefore; hasOlder = page.hasMore; $('loadOlder').hidden = !hasOlder;
+        subscribeToMessages(visitor.uid, generation); showView('chat'); setStatus('chatStatus', result.visitorStatus === 'active' ? 'Connected to this private conversation.' : `Visitor status: ${result.visitorStatus}. History only.`);
+      } catch (error) { if (generation === messageGeneration) setStatus('adminStatus', friendly(error), 'error'); }
+    }
+    function subscribeToMessages(visitorUid, generation) {
+      if (messageUnsubscribe) messageUnsubscribe();
+      const q = fb.query(fb.ref(db, `satelliteMessaging/ownerConversations/${visitorUid}/messages`), fb.orderByChild('createdAt'), fb.limitToLast(50));
+      // Messages are immutable. Child-added events deliver each new message
+      // once without replacing the already-paginated history in the view.
+      const unsubscribeAdded=fb.onChildAdded(q, snapshot => {
+        if (generation !== messageGeneration || activeVisitorUid !== visitorUid) return;
+        mergeMessages([{ ...snapshot.val(), key:snapshot.key }]);
+      }, error => { if (generation === messageGeneration) setStatus('chatStatus', friendly(error), 'error'); });
+      messageUnsubscribe=()=>unsubscribeAdded();
+    }
+    function mergeMessages(rows) { for (const item of rows || []) if (item?.key) messagesByKey.set(item.key, item); renderMessages(); }
+    function renderMessages() {
+      const list = $('messageList'), wasAtBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+      list.replaceChildren();
+      [...messagesByKey.values()].sort((a,b) => a.createdAt-b.createdAt || a.key.localeCompare(b.key)).forEach(item => {
+        const article = document.createElement('article'); article.className = `message ${item.senderUid === currentUser?.uid ? 'mine' : ''}`;
+        const meta = document.createElement('div'); meta.className = 'message-meta'; const name = document.createElement('strong'); name.textContent = item.senderRole === 'owner' ? 'Harsh' : (item.senderDisplayName || 'Visitor');
+        const time = document.createElement('time'); time.dateTime = new Date(item.createdAt).toISOString(); time.textContent = new Date(item.createdAt).toLocaleString(); meta.append(name,time);
+        const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = safeText(item.text); article.append(meta,bubble); list.append(article);
+      }); if (wasAtBottom) list.scrollTop = list.scrollHeight;
+    }
+    async function sendMessage(event) {
+      event.preventDefault(); const text = $('messageInput').value.trim(); if (!text || !activeVisitorUid) return;
+      const visitorUid = activeVisitorUid, generation = messageGeneration; $('sendMessageButton').disabled = true;
+      try {
+        const owner = currentUserMode === 'owner';
+        const action = owner ? 'sendOwnerMessage' : 'sendMyMessage';
+        const result = await callWorker(action, { ...(owner ? {visitorUid} : {}), clientMessageId:crypto.randomUUID(), text });
+        if (generation !== messageGeneration || activeVisitorUid !== visitorUid) return;
+        mergeMessages([result.message]); $('messageInput').value = '';
+      } catch (error) { if (generation === messageGeneration) setStatus('chatStatus', friendly(error), 'error'); }
+      finally { $('sendMessageButton').disabled = false; }
+    }
+    async function loadOlder() {
+      if (!hasOlder || !historyCursor || !activeVisitorUid) return;
+      const visitorUid = activeVisitorUid, generation = messageGeneration, before = historyCursor;
+      try {
+        const owner = currentUserMode === 'owner'; const page = await callWorker(owner ? 'listVisitorMessages' : 'listMyMessages', { ...(owner ? {visitorUid} : {}), before });
+        if (generation !== messageGeneration || visitorUid !== activeVisitorUid) return;
+        mergeMessages(page.messages); historyCursor = page.nextBefore; hasOlder = page.hasMore; $('loadOlder').hidden = !hasOlder;
+      } catch (error) { if (generation === messageGeneration) setStatus('chatStatus', friendly(error), 'error'); }
+    }
+    function row(title, detail, actions = []) {
+      const el = document.createElement('div'); el.className = 'data-row'; const main = document.createElement('div'); main.className = 'row-main';
+      const strong = document.createElement('strong'); strong.textContent = title; const small = document.createElement('small'); small.textContent = detail; main.append(strong,small); el.append(main);
+      if (actions.length) { const box = document.createElement('div'); box.className = 'row-actions'; actions.forEach(({label,run,kind=''}) => { const button=document.createElement('button'); button.type='button'; button.className=`mini-btn ${kind}`; button.textContent=label; button.addEventListener('click',run); box.append(button); }); el.append(box); } return el;
+    }
+    function emptyLine(text) { const p=document.createElement('p'); p.className='empty-line'; p.textContent=text; return p; }
+    async function refreshAdmin() {
+      try {
+        const [data, invites] = await Promise.all([callWorker('listVisitors'), callWorker('listInviteCodes')]);
+        $('pendingList').replaceChildren(); $('visitorList').replaceChildren(); $('inviteList').replaceChildren();
+        $('pendingCount').textContent = `${data.pending.length} pending`; $('visitorCount').textContent = `${data.visitors.length} visitors`; $('inviteCount').textContent = `${invites.invites.length} codes`;
+        if (!data.pending.length) $('pendingList').append(emptyLine('No pending requests.'));
+        data.pending.forEach(visitor => $('pendingList').append(row(`${visitor.username ? `@${visitor.username}` : visitor.visitorIdentity} · ${visitor.displayName}`, 'Awaiting owner decision', [
+          {label:'Approve',kind:'approve',run:()=>adminAction('approveRequest',{requestUid:visitor.uid})}, {label:'Reject',kind:'reject',run:()=>adminAction('rejectRequest',{requestUid:visitor.uid})}
+        ])));
+        const visible = data.visitors.filter(visitor => visitor.status !== 'pending');
+        if (!visible.length) $('visitorList').append(emptyLine('No approved or previously approved visitors yet.'));
+        visible.forEach(visitor => {
+          const actions = [];
+          if (visitor.status === 'active') actions.push({label:'Open chat',kind:'approve',run:()=>openOwnerChat(visitor)},{label:'Block',run:()=>adminAction('blockVisitor',{visitorUid:visitor.uid})},{label:'Remove',kind:'reject',run:()=>adminAction('removeVisitor',{visitorUid:visitor.uid})},{label:'Kick',kind:'kick',run:()=>adminAction('kickVisitor',{visitorUid:visitor.uid})});
+          if (visitor.status === 'blocked') actions.push({label:'Open history',run:()=>openOwnerChat(visitor)},{label:'Unblock',kind:'approve',run:()=>adminAction('unblockVisitor',{visitorUid:visitor.uid})},{label:'Remove',kind:'reject',run:()=>adminAction('removeVisitor',{visitorUid:visitor.uid})});
+          if (['removed','kicked'].includes(visitor.status)) actions.push({label:'Open history',run:()=>openOwnerChat(visitor)});
+          $('visitorList').append(row(`${visitor.username ? `@${visitor.username}` : visitor.visitorIdentity} · ${visitor.displayName}`, `Status: ${visitor.status}`, actions));
+        });
+        if (!invites.invites.length) $('inviteList').append(emptyLine('No invitation codes yet.'));
+        invites.invites.forEach(invite => $('inviteList').append(row(invite.codePreview, `${invite.status} · ${invite.usedCount}/${invite.maxUses} uses · expires ${new Date(invite.expiresAt).toLocaleDateString()}`, invite.revoked ? [] : [{label:'Revoke',kind:'reject',run:()=>adminAction('revokeInvite',{inviteId:invite.id})}])));
+      } catch (error) { setStatus('adminStatus', friendly(error), 'error'); }
+    }
+    async function adminAction(action, body) { try { await callWorker(action,body); setStatus('adminStatus','Dashboard updated.','success'); await refreshAdmin(); } catch(error) { setStatus('adminStatus',friendly(error),'error'); } }
+    async function ownerLogin(event) {
+      event.preventDefault(); setStatus('adminLoginStatus','Verifying owner session…');
+      try {
+        await fb.signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPassword').value);
+        currentUser = auth.currentUser; currentUserMode = 'owner'; await callWorker('listVisitors');
+        closeModal('adminModal',false); $('adminPassword').value=''; showView('admin'); await refreshAdmin();
+      } catch(error) { currentUserMode=null; setStatus('adminLoginStatus',friendly(error),'error'); }
+    }
+    async function logout() { stopMessageListener(); stopRequestListener(); resetMessageView(); currentUserMode=null; currentUser=null; activeConversation=null; activeVisitorUid=null; await fb.signOut(auth); setEntryMode('register'); showView('entry'); }
+    async function restoreSession(user) {
+      currentUser=user; if (!user) { currentUserMode=null; setEntryMode('register'); showView('entry'); return; }
+      if (hasPasswordAccount(user)) {
+        try { await callWorker('listVisitors'); currentUserMode='owner'; showView('admin'); await refreshAdmin(); return; }
+        catch(error) {
+          if (error.code !== 'ADMIN_REQUIRED') {
+            currentUserMode=null; showView('entry');
+            setEntryMode('login'); setStatus('loginStatus',`Could not verify this saved session: ${friendly(error)}. Your account remains signed in; retry shortly.`,'error');
+            return;
+          }
+        }
+      }
+      currentUserMode='visitor';
+      try {
+        const snap=await fb.get(fb.ref(db,`satelliteAccess/pendingRequests/${user.uid}`));
+        if (snap.exists()) {
+          const request=snap.val(); $('visitorIdentity').textContent=request.username?`@${request.username}`:(request.visitorIdentity||`VIS-${user.uid}`);
+          $('leaveLobby').hidden=!!request.username; $('visitorLogout').disabled=!!user.isAnonymous;
+          $('visitorLogout').textContent=user.isAnonymous?'Set username before logging out':'Log out';
+          listenForRequest(user.uid); showView('lobby');
+          if(['active','approved'].includes(request.status))openVisitorChat();
+        } else { setEntryMode('register'); showView('entry'); }
+      } catch(error) { showView('entry'); setEntryMode('login'); setStatus('loginStatus',`Could not restore your request: ${friendly(error)}. Your saved identity remains on this browser; retry later.`,'error'); }
+    }
+    async function visitorSignOut() {
+      if(!auth.currentUser||auth.currentUser.isAnonymous||!hasPasswordAccount())return;
+      stopMessageListener(); stopRequestListener(); resetMessageView(); activeConversation=null; activeVisitorUid=null; currentUser=null; currentUserMode=null;
+      await fb.signOut(auth); setEntryMode('login'); showView('entry');
+      setStatus('loginStatus','Logged out. Sign in with your username and password to return to your request or conversation.','success');
+    }
+
+    $('registerForm').addEventListener('submit',submitRegistration); $('loginForm').addEventListener('submit',submitVisitorLogin);
+    $('showVisitorLogin').addEventListener('click',()=>setEntryMode('login')); $('showVisitorRegistration').addEventListener('click',()=>setEntryMode('register'));
+    $('usernameMigrationForm').addEventListener('submit',completeLegacyUsername);
+    $('closeUsernameModal').addEventListener('click',()=> closeModal('usernameModal'));
+    $('usernameModal').addEventListener('click',event=>{if(event.target===$('usernameModal'))closeModal('usernameModal');});
+    $('visitorLogout').addEventListener('click',visitorSignOut);
+    $('openAdmin').addEventListener('click',()=>openModal('adminModal','adminEmail'));
+    $('closeAdmin').addEventListener('click',()=> closeModal('adminModal'));
+    $('adminModal').addEventListener('click',event=>{ if(event.target===$('adminModal')) closeModal('adminModal'); });
+    $('adminForm').addEventListener('submit',ownerLogin); $('adminLogout').addEventListener('click',logout);
+    $('openMyChat').addEventListener('click',openVisitorChat); $('leaveLobby').addEventListener('click',openUsernameMigration); $('visitorAccountFromChat').addEventListener('click',openUsernameMigration); $('chatBack').addEventListener('click',()=>{stopMessageListener(); showView(currentUserMode==='owner'?'admin':'lobby');});
+    $('messageForm').addEventListener('submit',sendMessage); $('loadOlder').addEventListener('click',loadOlder);
+    $('inviteForm').addEventListener('submit',async event=>{event.preventDefault(); const days=Number($('inviteDays').value), uses=Number($('inviteUses').value); if(!Number.isInteger(days)||days<1||days>365||!Number.isInteger(uses)||uses<1||uses>1000)return setStatus('newInvite','Choose valid expiry and use limits.','error'); try { const result=await callWorker('generateInvite',{expiresAt:Date.now()+days*86400000,maxUses:uses}); setStatus('newInvite',`Copy this code now: ${result.inviteCode}`,'success'); await refreshAdmin(); } catch(error){setStatus('newInvite',friendly(error),'error');} });
+
+    try {
+      const [appSdk, authSdk, databaseSdk] = await Promise.all([import(`${SDK}firebase-app.js`),import(`${SDK}firebase-auth.js`),import(`${SDK}firebase-database.js`)]);
+      fb={...appSdk,...authSdk,...databaseSdk}; app=fb.initializeApp(FIREBASE_CONFIG); auth=fb.getAuth(app);
+      
+      await fb.setPersistence(auth,fb.browserLocalPersistence); db=fb.getDatabase(app);
+      
+      fb.onValue(fb.ref(db,'.info/connected'),snapshot=>reportConnection(snapshot.val()?'Firebase connected':'Firebase disconnected',!!snapshot.val()));
+      fb.onAuthStateChanged(auth,user=>{ void restoreSession(user); });
+      reportConnection('Firebase ready',true);
+    } catch(error) { reportConnection(`Firebase unavailable: ${error.message}`); setStatus('entryStatus','Firebase could not initialize or save a persistent sign-in session. Check browser storage, public configuration and network.','error'); }
   </script>
 </body>
 </html>
