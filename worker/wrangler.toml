@@ -1,0 +1,22 @@
+name = "satellite-backend"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Set both values to the exact Firebase project configuration before deploy.
+FIREBASE_PROJECT_ID = "satellite-1c53c"
+FIREBASE_DATABASE_URL = "https://satellite-1c53c-default-rtdb.asia-southeast1.firebasedatabase.app"
+FIREBASE_WEB_API_KEY = "AIzaSyCUJiMPTtsU_jm4RB1cKJKbpQtraqAd6Nc"
+
+# Intentionally blank: browser requests fail closed until the exact Pages origin is known.
+# This plain environment variable is not a credential. Set it only after the
+# exact origin is chosen; never use a wildcard or include a path.
+ALLOWED_ORIGIN = ""
+
+# Set this secret to comma-separated Firebase UIDs for admin email/password accounts.
+# Never put admin UIDs in the public page or this vars section.
+# ADMIN_UIDS is set as a Cloudflare Worker secret.
+
+[secrets]
+required = ["FIREBASE_SERVICE_ACCOUNT", "ADMIN_UIDS"]

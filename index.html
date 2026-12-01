@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e0c">
+  <meta name="description" content="SATELLITE — a private space, only invited.">
+  <title>SATELLITE — Private space</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e0c;
+      --surface: #101512;
+      --surface-raised: #141a16;
+      --surface-soft: #171e19;
+      --line: rgba(222, 236, 226, .09);
+      --line-strong: rgba(222, 236, 226, .15);
+      --text: #e9eee9;
+      --muted: #929c94;
+      --quiet: #667169;
+      --green: #8eaa94;
+      --green-bright: #b0c6b4;
+      --danger: #c77f78;
+      --radius: 18px;
+      --shadow: 0 28px 90px rgba(0, 0, 0, .36);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100svh;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(ellipse at 50% 40%, rgba(66, 96, 72, .10), transparent 54%),
+                  linear-gradient(135deg, rgba(255,255,255,.012), transparent 35%);
+    }
+    .grain { position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
+    .view { min-height: 100vh; min-height: 100svh; display: none; opacity: 0; transform: translateY(7px); }
+    .view.active { display: flex; animation: view-in .42s cubic-bezier(.2,.75,.25,1) forwards; }
+    @keyframes view-in { to { opacity: 1; transform: translateY(0); } }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+    .brand-mark { display:grid; place-items:center; width:31px; height:31px; border:1px solid var(--line-strong); border-radius:10px; color:var(--green-bright); }
+    .brand-mark svg { width:16px; height:16px; }
+    .brand-word { font-size: 13px; letter-spacing: .23em; font-weight: 650; }
+    .entry-view { align-items:center; justify-content:center; padding: 38px 22px; }
+    .entry-wrap { width:min(100%, 410px); }
+    .entry-brand { justify-content:center; margin-bottom: 42px; }
+    .entry-brand .brand-mark { width:39px; height:39px; border-radius:12px; }
+    .entry-brand .brand-mark svg { width:20px; height:20px; }
+    .entry-brand .brand-word { font-size:15px; }
+    .entry-card { padding: 34px 36px 29px; border:1px solid var(--line); border-radius:var(--radius); background:rgba(16,21,18,.88); box-shadow:var(--shadow); }
+    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.16em; font-size:10px; font-weight:650; }
+    h1, h2, h3, p { margin-top:0; }
+    .entry-card h1 { margin:10px 0 8px; font-size:27px; letter-spacing:-.04em; font-weight:540; }
+    .subtitle { margin:0 0 27px; color:var(--muted); font-size:13px; }
+    .connection-status { display:flex; align-items:center; gap:8px; margin:-15px 0 19px; color:var(--quiet); font-size:10px; }
+    .connection-status .dot { width:6px; height:6px; background:#c6a56b; box-shadow:0 0 0 3px rgba(198,165,107,.1); }
+    .connection-status.connected .dot { background:#8db497; box-shadow:0 0 0 3px rgba(141,180,151,.1); }
+    .connection-status.error .dot { background:#c77f78; box-shadow:0 0 0 3px rgba(199,127,120,.1); }
+    .field { margin-bottom:16px; }
+    .field label { display:flex; justify-content:space-between; gap:10px; margin:0 0 8px; color:#c8d0ca; font-size:12px; font-weight:550; }
+    .field input { width:100%; height:45px; padding:0 13px; border:1px solid var(--line-strong); border-radius:10px; background:#0c100d; color:var(--text); transition:border .2s, box-shadow .2s; }
+    .field input::placeholder { color:#59645c; }
+    .field input:hover { border-color:rgba(222,236,226,.23); }
+    .field input:focus { outline:none; border-color:rgba(142,170,148,.72); box-shadow:0 0 0 3px rgba(142,170,148,.1); }
+    .input-wrap { position:relative; }
+    .input-wrap input { padding-right:48px; }
+    .visibility-toggle { position:absolute; right:5px; top:5px; width:35px; height:35px; display:grid; place-items:center; background:transparent; border:0; color:var(--quiet); border-radius:7px; cursor:pointer; }
+    .visibility-toggle:hover { color:var(--text); background:rgba(255,255,255,.04); }
+    .visibility-toggle svg { width:17px; height:17px; }
+    .primary-btn, .secondary-btn, .quiet-btn, .danger-btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:43px; padding:0 16px;
+      border-radius:10px; border:1px solid transparent; cursor:pointer; font-weight:600; transition:transform .15s, background .2s, border-color .2s, color .2s;
+    }
+    .primary-btn { width:100%; margin-top:5px; background:#9cb39f; color:#101712; }
+    .primary-btn:hover { background:#b0c6b4; }
+    .primary-btn:active, .secondary-btn:active, .quiet-btn:active, .danger-btn:active { transform:scale(.985); }
+    .primary-btn svg { width:15px; height:15px; }
+    .form-status { min-height:19px; margin:12px 0 0; color:var(--muted); font-size:11px; line-height:1.5; text-align:center; }
+    .form-status.error { color:#d99891; }
+    .form-status.success { color:#adc5b1; }
+    .card-foot { display:flex; justify-content:center; margin-top:21px; padding-top:18px; border-top:1px solid var(--line); color:var(--quiet); font-size:11px; }
+    .admin-link { position:fixed; bottom:25px; left:50%; transform:translateX(-50%); padding:8px 12px; border:0; background:transparent; color:#727d74; font-size:11px; letter-spacing:.02em; cursor:pointer; transition:color .2s; }
+    .admin-link:hover { color:#c1cbc3; }
+    .page-shell { width:min(100% - 48px, 1120px); margin:0 auto; }
+    .topbar { height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .topbar-right { display:flex; align-items:center; gap:17px; color:var(--muted); font-size:12px; }
+    .status-pill { display:inline-flex; align-items:center; gap:8px; padding:8px 11px; border:1px solid var(--line); border-radius:99px; color:#aab5ac; font-size:11px; }
+    .dot { width:6px; height:6px; border-radius:50%; background:#8db497; box-shadow:0 0 10px rgba(141,180,151,.4); }
+    .topbar-user { color:#c7d0c9; }
+    .lobby-main { width:min(100%, 600px); margin:auto; padding:70px 0 100px; text-align:center; }
+    .waiting-orbit { width:78px; height:78px; margin:0 auto 28px; position:relative; display:grid; place-items:center; border:1px solid rgba(142,170,148,.25); border-radius:50%; color:var(--green-bright); }
+    .waiting-orbit:before, .waiting-orbit:after { content:""; position:absolute; inset:-7px; border:1px solid rgba(142,170,148,.13); border-radius:50%; animation:orbit 3.3s ease-out infinite; }
+    .waiting-orbit:after { animation-delay:1.65s; }
+    .waiting-orbit svg { width:25px; height:25px; }
+    @keyframes orbit { 0% { transform:scale(.82); opacity:.68; } 100% { transform:scale(1.38); opacity:0; } }
+    .lobby-main h1 { margin:0 0 12px; font-size:clamp(25px,4vw,34px); font-weight:520; letter-spacing:-.045em; }
+    .lobby-main > p { max-width:400px; margin:0 auto; color:var(--muted); line-height:1.7; }
+    .request-card { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:35px 0 22px; padding:17px 19px; border:1px solid var(--line); border-radius:13px; background:rgba(16,21,18,.72); text-align:left; }
+    .request-card strong { display:block; margin-bottom:4px; font-size:12px; font-weight:570; }
+    .request-card span { color:var(--muted); font-size:11px; }
+    .request-indicator { flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:#c6a56b; box-shadow:0 0 0 4px rgba(198,165,107,.1); }
+    .secondary-btn { border-color:var(--line-strong); background:rgba(255,255,255,.02); color:#c4ccc6; }
+    .secondary-btn:hover { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.22); }
+    .lobby-note { color:var(--quiet); font-size:11px; }
+    .chat-shell { height:100vh; height:100svh; display:flex; flex-direction:column; }
+    .chat-topbar { width:100%; padding:0 max(24px, calc((100% - 1040px)/2)); flex:0 0 72px; }
+    .chat-title { display:flex; align-items:center; gap:12px; }
+    .room-icon { width:35px; height:35px; display:grid; place-items:center; border:1px solid var(--line); border-radius:11px; color:var(--green); }
+    .room-icon svg { width:17px; height:17px; }
+    .chat-title strong { display:block; font-size:13px; font-weight:590; }
+    .chat-title small { display:flex; align-items:center; gap:6px; margin-top:4px; color:var(--muted); font-size:10px; }
+    .chat-title small .dot { width:5px; height:5px; }
+    .chat-main { flex:1; min-height:0; display:flex; flex-direction:column; width:min(100% - 40px, 760px); margin:0 auto; }
+    .chat-date { margin:25px auto 23px; padding:6px 10px; color:var(--quiet); border:1px solid var(--line); border-radius:20px; font-size:10px; }
+    .messages { flex:1; overflow:auto; padding:0 2px 20px; display:flex; flex-direction:column; gap:20px; }
+    .message { max-width:min(78%, 430px); display:flex; flex-direction:column; gap:7px; align-self:flex-start; }
+    .message.mine { align-self:flex-end; }
+    .message-meta { display:flex; align-items:center; gap:8px; color:var(--quiet); font-size:10px; }
+    .message.mine .message-meta { justify-content:flex-end; }
+    .message-meta strong { color:#b8c2ba; font-weight:550; }
+    .bubble { padding:12px 14px; border:1px solid var(--line); border-radius:4px 14px 14px 14px; background:var(--surface-raised); color:#d8dfd9; line-height:1.58; font-size:13px; }
+    .mine .bubble { border-color:rgba(142,170,148,.2); border-radius:14px 4px 14px 14px; background:#1a241c; }
+    .demo-banner { margin:0 0 15px; padding:9px 12px; border:1px solid rgba(198,165,107,.15); border-radius:9px; color:#ae9d7d; font-size:10px; text-align:center; }
+    .composer { display:flex; gap:10px; padding:15px 0 max(20px, env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
+    .composer input { flex:1; min-width:0; height:46px; padding:0 15px; border:1px solid var(--line-strong); border-radius:11px; background:#0f1310; color:var(--text); }
+    .composer input::placeholder { color:#657168; }
+    .composer .primary-btn { width:46px; min-width:46px; height:46px; padding:0; margin:0; border-radius:11px; }
+    .composer .primary-btn svg { width:17px; height:17px; }
+    .dashboard { padding-bottom:60px; }
+    .dash-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding:46px 0 30px; }
+    .dash-heading h1 { margin:7px 0 0; font-size:29px; font-weight:530; letter-spacing:-.04em; }
+    .demo-chip { padding:7px 9px; border:1px solid rgba(198,165,107,.2); border-radius:7px; color:#b8a47f; font-size:10px; }
+    .dash-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .panel { padding:21px; border:1px solid var(--line); border-radius:14px; background:rgba(16,21,18,.75); }
+    .panel.wide { grid-column:1/-1; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:19px; }
+    .panel-head h2 { margin:0; font-size:13px; font-weight:590; }
+    .count { color:var(--quiet); font-size:11px; }
+    .text-btn { padding:0; border:0; background:transparent; color:var(--green-bright); font-size:11px; cursor:pointer; }
+    .text-btn:hover { color:#d0dfd2; }
+    .invite-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,.55fr) auto; gap:9px; margin-bottom:14px; }
+    .invite-controls label { display:grid; gap:5px; color:var(--muted); font-size:10px; }
+    .invite-controls input { min-width:0; height:35px; padding:0 9px; border:1px solid var(--line-strong); border-radius:8px; background:#0c100d; color:var(--text); font-size:11px; }
+    .inline-status { min-height:17px; margin:8px 0 0; color:var(--quiet); font-size:10px; line-height:1.45; }
+    .inline-status.error { color:#d99891; }
+    .inline-status.success { color:#adc5b1; }
+    .data-list { min-height:28px; }
+    .request-timestamp { display:block; margin-top:4px; color:var(--quiet); font-size:10px; }
+    .status-badge { display:inline-block; padding:4px 7px; border:1px solid var(--line); border-radius:99px; color:#bfc9c1; font-size:9px; text-transform:capitalize; }
+    .status-badge.pending { color:#c5aa74; border-color:rgba(198,165,107,.2); }
+    .status-badge.approved { color:#a9c3ad; border-color:rgba(142,170,148,.25); }
+    .status-badge.rejected, .status-badge.revoked { color:#c98e87; border-color:rgba(199,127,120,.2); }
+    .data-row { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:13px 0; border-top:1px solid var(--line); }
+    .data-row:first-of-type { border-top:0; }
+    .row-main { min-width:0; }
+    .row-main strong { display:block; color:#d4ddd5; font-size:12px; font-weight:530; }
+    .row-main small { display:block; margin-top:4px; color:var(--quiet); font-size:10px; overflow-wrap:anywhere; }
+    .row-actions { display:flex; align-items:center; gap:7px; flex:0 0 auto; }
+    .mini-btn { min-height:29px; padding:0 10px; border:1px solid var(--line-strong); border-radius:7px; background:transparent; color:#bdc8bf; font-size:10px; cursor:pointer; transition:background .2s, transform .15s; }
+    .mini-btn:hover { background:rgba(255,255,255,.06); }
+    .mini-btn:active { transform:scale(.97); }
+    .mini-btn.approve { color:#a9c3ad; border-color:rgba(142,170,148,.25); }
+    .mini-btn.reject, .mini-btn.kick { color:#c98e87; border-color:rgba(199,127,120,.2); }
+    .empty-line { padding:15px 0 2px; color:var(--quiet); font-size:11px; }
+    .avatar { flex:0 0 29px; width:29px; height:29px; display:grid; place-items:center; border:1px solid var(--line-strong); border-radius:50%; color:#afbcaf; font-size:10px; }
+    .user-line { display:flex; align-items:center; gap:10px; min-width:0; }
+    .dash-footer { display:flex; justify-content:flex-end; padding-top:20px; }
+    .quiet-btn { border-color:var(--line); background:transparent; color:var(--muted); }
+    .quiet-btn:hover { color:var(--text); border-color:var(--line-strong); }
+    .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,12px); opacity:0; z-index:20; padding:11px 15px; border:1px solid var(--line-strong); border-radius:10px; background:#19211b; box-shadow:var(--shadow); color:#dce5dd; font-size:12px; pointer-events:none; transition:opacity .2s, transform .2s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    .modal-backdrop { position:fixed; inset:0; z-index:10; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.68); backdrop-filter:blur(7px); }
+    .modal-backdrop.open { display:flex; animation:fade-in .2s ease-out; }
+    @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+    .modal { width:min(100%, 390px); padding:25px; border:1px solid var(--line-strong); border-radius:16px; background:#111713; box-shadow:var(--shadow); animation:modal-in .25s cubic-bezier(.2,.75,.25,1); }
+    @keyframes modal-in { from { opacity:0; transform:translateY(8px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; margin-bottom:22px; }
+    .modal-head h2 { margin:5px 0 5px; font-size:20px; font-weight:540; letter-spacing:-.03em; }
+    .modal-head p { margin:0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .close-btn { width:31px; height:31px; display:grid; place-items:center; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; }
+    .close-btn:hover { color:var(--text); background:rgba(255,255,255,.05); }
+    .close-btn svg { width:15px; height:15px; }
+    .modal .primary-btn { margin-top:6px; }
+    .modal-hint { margin:13px 0 0; text-align:center; color:var(--quiet); font-size:10px; line-height:1.5; }
+    @media (max-width:680px) {
+      .page-shell { width:min(100% - 34px, 1120px); }
+      .topbar { height:66px; }
+      .topbar-right { gap:10px; }
+      .topbar-user { display:none; }
+      .lobby-main { padding:48px 0 78px; }
+      .chat-topbar { padding:0 17px; flex-basis:65px; }
+      .chat-main { width:calc(100% - 30px); }
+      .chat-date { margin-top:18px; }
+      .message { max-width:87%; }
+      .dash-heading { padding:32px 0 23px; }
+      .dash-grid { grid-template-columns:1fr; }
+      .panel.wide { grid-column:auto; }
+      .invite-controls { grid-template-columns:minmax(0,1fr) minmax(82px,.45fr); }
+      .invite-controls button { grid-column:1/-1; }
+    }
+    @media (max-width:420px) {
+      .entry-view { padding:25px 17px 54px; }
+      .entry-brand { margin-bottom:30px; }
+      .entry-card { padding:27px 21px 23px; }
+      .entry-card h1 { font-size:25px; }
+      .admin-link { bottom:12px; }
+      .status-pill { padding:7px 9px; font-size:10px; }
+      .request-card { padding:14px; }
+      .dash-heading h1 { font-size:26px; }
+      .panel { padding:17px; }
+      .data-row { align-items:flex-start; }
+      .row-actions { gap:5px; }
+      .mini-btn { padding:0 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <!-- ENTRY VIEW: entry requires a backend-confirmed request outside demo mode. -->
+    <section class="view entry-view active" id="entryView" aria-labelledby="entryTitle">
+      <div class="entry-wrap">
+        <a class="brand entry-brand" href="#" aria-label="SATELLITE home" data-home>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="1.7" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="8.7" ry="3.8" transform="rotate(-38 12 12)" stroke="currentColor" stroke-width="1.4"/><path d="m16.8 4.1 3.1-3.1L23 4.1l-3.1 3.1M4.1 16.8 1 19.9 4.1 23l3.1-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-word">SATELLITE</span>
+        </a>
+        <form class="entry-card" id="entryForm" novalidate>
+          <div class="eyebrow">Private access</div>
+          <h1 id="entryTitle">Your space awaits.</h1>
+          <p class="subtitle">A private space. Only invited.</p>
+          <div class="connection-status" id="connectionStatus" role="status" aria-live="polite"><span class="dot"></span><span id="connectionText">Demo mode · Firebase is not configured</span></div>
+          <div class="field">
+            <label for="displayName">Display name</label>
+            <input id="displayName" name="displayName" type="text" placeholder="How should we know you?" autocomplete="nickname" maxlength="32" required aria-describedby="entryStatus">
+          </div>
+          <div class="field">
+            <label for="inviteCode">Secret invite code</label>
+            <div class="input-wrap">
+              <input id="inviteCode" name="inviteCode" type="password" placeholder="Enter your invitation" autocomplete="off" maxlength="64" required aria-describedby="entryStatus">
+              <button class="visibility-toggle" id="toggleInvite" type="button" aria-label="Show invite code" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+            </div>
+          </div>
+          <button class="primary-btn" type="submit">Enter Satellite <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="form-status" id="entryStatus" role="status" aria-live="polite">Demo mode: no invitation is verified and no access request is sent.</p>
+          <div class="card-foot">A quiet space. By invitation only.</div>
+        </form>
+      </div>
+    </section>
+
+    <!-- WAITING LOBBY VIEW: authenticated user sees their own request status. -->
+    <section class="view" id="lobbyView" aria-labelledby="lobbyTitle">
+      <div class="page-shell" style="display:flex;flex-direction:column;flex:1">
+        <header class="topbar">
+          <a class="brand" href="#" data-home><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="1.7" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="8.7" ry="3.8" transform="rotate(-38 12 12)" stroke="currentColor" stroke-width="1.4"/><path d="m16.8 4.1 3.1-3.1L23 4.1l-3.1 3.1M4.1 16.8 1 19.9 4.1 23l3.1-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-word">SATELLITE</span></a>
+          <div class="topbar-right"><span class="topbar-user" id="lobbyName">Guest</span><span class="status-pill"><span class="request-indicator" id="lobbyDot"></span><span id="lobbyBadge">Pending request</span></span></div>
+        </header>
+        <div class="lobby-main">
+          <div class="waiting-orbit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2m5-2a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="eyebrow">You’re almost in</div>
+          <h1 id="lobbyTitle">Waiting for Host Authorization</h1>
+          <p id="lobbyDescription">Your access is pending approval. Keep this page open and you can see the host’s decision here.</p>
+          <div class="request-card"><div><strong>Access request</strong><span id="lobbyStatus">No request has been submitted.</span></div><span class="request-indicator" id="requestDot" aria-label="Request status"></span></div>
+          <button class="secondary-btn" id="openChatPreview" type="button" hidden>Open chat preview · demo</button>
+          <button class="secondary-btn" id="leaveLobby" type="button">Leave</button>
+          <p class="lobby-note" style="margin-top:18px">You can return to the entry screen at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT VIEW: static sample messages and inert composer. -->
+    <section class="view" id="chatView" aria-label="Chat preview">
+      <div class="chat-shell">
+        <header class="topbar chat-topbar">
+          <div class="chat-title"><span class="room-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="1.7" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="8.7" ry="3.8" transform="rotate(-38 12 12)" stroke="currentColor" stroke-width="1.4"/><path d="m16.8 4.1 3.1-3.1L23 4.1l-3.1 3.1M4.1 16.8 1 19.9 4.1 23l3.1-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>SATELLITE</strong><small><span class="dot"></span>Private room · demo</small></div></div>
+          <div class="topbar-right"><span class="status-pill"><span class="dot"></span>Online status preview</span></div>
+        </header>
+        <div class="chat-main">
+          <div class="chat-date">TODAY · DEMO</div>
+          <div class="demo-banner">Static preview — messages are sample content and are not sent or saved.</div>
+          <button class="secondary-btn" id="backToLobby" type="button" style="align-self:flex-start;margin-bottom:14px">Back to request status</button>
+          <div class="messages" aria-label="Sample messages">
+            <article class="message"><div class="message-meta"><strong>Mira</strong><time>10:24</time></div><div class="bubble">Glad we finally have a quiet corner for this.</div></article>
+            <article class="message mine"><div class="message-meta"><strong>You</strong><time>10:26</time></div><div class="bubble">Same here. The place already feels a little calmer.</div></article>
+            <article class="message"><div class="message-meta"><strong>Jonah</strong><time>10:28</time></div><div class="bubble">That was the idea. Good to have everyone here.</div></article>
+            <article class="message mine"><div class="message-meta"><strong>You</strong><time>10:29</time></div><div class="bubble">Looking forward to it.</div></article>
+          </div>
+          <form class="composer" id="demoComposer"><input type="text" aria-label="Demo message" placeholder="Messages are disabled in this preview" disabled><button class="primary-btn" type="submit" aria-label="Send demo message" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7.4 18-3.8-7.8L2 9.4 21 3Zm0 0L9.8 13.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    /** SATELLITE / ORBIT browser foundation.
+     * Invite validation and admin operations are trusted Worker responsibilities.
+     * This page only creates anonymous Firebase sessions and submits requests.
+     */
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyCUJiMPTtsU_jm4RB1cKJKbpQtraqAd6Nc',
+      authDomain: 'satellite-1c53c.firebaseapp.com',
+      databaseURL: 'https://satellite-1c53c-default-rtdb.asia-southeast1.firebasedatabase.app',
+      projectId: 'satellite-1c53c',
+      appId: '1:1040749823728:web:960aa3f2f2bcf2e20ca435'
+    };
+    const TRUSTED_BACKEND = {
+      workerBaseUrl: 'https://satellite-backend.xyzhere244.workers.dev'
+    };
+    const views = {
+      entry: document.getElementById('entryView'),
+      lobby: document.getElementById('lobbyView'),
+      chat: document.getElementById('chatView')
+    };
+    const entryForm = document.getElementById('entryForm');
+    const entryStatus = document.getElementById('entryStatus');
+    const displayName = document.getElementById('displayName');
+    const inviteCode = document.getElementById('inviteCode');
+    const connectionStatus = document.getElementById('connectionStatus');
+    const connectionText = document.getElementById('connectionText');
+    const configIsPlaceholder = Object.values(FIREBASE_CONFIG).some(value => !value || value.includes('YOUR_'));
+    let firebaseApi = null;
+    let firebaseApp = null;
+    let auth = null;
+    let database = null;
+    let firebaseState = configIsPlaceholder ? 'demo' : 'starting';
+    let requestStatusUnsubscribe = null;
+
+    function showView(viewName) {
+      const nextView = views[viewName];
+      if (!nextView) return;
+      Object.entries(views).forEach(([name, view]) => {
+        const active = name === viewName;
+        view.classList.toggle('active', active);
+        view.setAttribute('aria-hidden', String(!active));
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function setStatus(element, message, kind = '') {
+      element.textContent = message;
+      element.classList.remove('error', 'success');
+      if (kind) element.classList.add(kind);
+    }
+    function setConnection(message, kind = '') {
+      connectionText.textContent = message;
+      connectionStatus.classList.remove('connected', 'error');
+      if (kind) connectionStatus.classList.add(kind);
+    }
+    function friendlyError(error) {
+      const code = error?.backendCode || error?.code || '';
+      if (error instanceof TypeError || code.includes('network') || !navigator.onLine) return 'Network connection failed. Check your connection and try again.';
+      if (code === 'INVALID_INVITE') return 'That invite code is invalid.';
+      if (code === 'INVITE_EXPIRED') return 'That invite code has expired.';
+      if (code === 'INVITE_REVOKED') return 'That invite code has been revoked.';
+      if (code === 'INVITE_EXHAUSTED') return 'That invite code has reached its maximum uses.';
+      if (code === 'ALREADY_SUBMITTED') return 'An access request already exists for this account.';
+      if (code === 'ORIGIN_DENIED') return 'This site origin is not configured for the Worker yet.';
+      if (code === 'RATE_LIMITED') return 'Too many attempts. Wait a little and try again.';
+      if (code.includes('permission-denied')) return 'Access denied. Check Firebase Realtime Database rules.';
+      if (code === 'CONFIGURATION') return 'The trusted service is not fully configured yet.';
+      return error?.message || 'The request could not be completed. Check setup and try again.';
+    }
+    async function initializeFirebase() {
+      if (configIsPlaceholder) {
+        firebaseState = 'demo';
+        setConnection('Demo mode · Firebase is not configured');
+        setStatus(entryStatus, 'Demo mode: no invitation is checked and no request is sent.');
+        return;
+      }
+      setConnection('Connecting to Firebase…');
+      try {
+        const version = '13.4.0';
+        const [appSdk, authSdk, databaseSdk] = await Promise.all([
+          import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
+          import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`),
+          import(`https://www.gstatic.com/firebasejs/${version}/firebase-database.js`)
+        ]);
+        firebaseApi = { ...appSdk, ...authSdk, ...databaseSdk };
+        firebaseApp = firebaseApi.initializeApp(FIREBASE_CONFIG);
+        auth = firebaseApi.getAuth(firebaseApp);
+        database = firebaseApi.getDatabase(firebaseApp);
+        firebaseState = 'ready';
+        setConnection('Firebase initialized · checking connection', 'connected');
+        firebaseApi.onValue(firebaseApi.ref(database, '.info/connected'), snapshot => {
+          setConnection(snapshot.val() ? 'Firebase connected' : 'Firebase initialized · database offline', snapshot.val() ? 'connected' : '');
+        }, () => setConnection('Firebase database unavailable', 'error'));
+        firebaseApi.onAuthStateChanged(auth, user => {
+          if (user?.isAnonymous) listenToOwnRequest(user.uid, true);
+        });
+      } catch (error) {
+        console.error('Firebase initialization failed:', error);
+        firebaseState = 'error';
+        setConnection('Firebase initialization failed', 'error');
+        setStatus(entryStatus, 'Firebase setup or network failed. Check the configuration and reload.', 'error');
+      }
+    }
+    function backendUrl(endpoint) {
+      return `${TRUSTED_BACKEND.workerBaseUrl.replace(/\/$/, '')}/${endpoint}`;
+    }
+    async function callWorker(endpoint, body = {}) {
+      if (!auth?.currentUser) throw new Error('Anonymous sign-in is required.');
+      const token = await auth.currentUser.getIdToken();
+      let response;
+      try {
+        response = await fetch(backendUrl(endpoint), {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify(body)
+        });
+      } catch {
+        throw Object.assign(new Error('The trusted backend could not be reached.'), { backendCode: 'NETWORK_ERROR' });
+      }
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw Object.assign(new Error(result.message || 'The trusted backend rejected the request.'), { backendCode: result.code || 'BACKEND_ERROR', status: response.status });
+      return result;
+    }
+    function formatTimestamp(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? 'Time unavailable' : date.toLocaleString();
+    }
+    function renderRequestStatus(request) {
+      if (!request) return;
+      const status = request.status || 'pending';
+      document.getElementById('lobbyName').textContent = request.displayName || 'Member';
+      document.getElementById('lobbyStatus').textContent = `${status[0].toUpperCase()}${status.slice(1)} · submitted ${formatTimestamp(request.createdAt)}${request.reviewedAt ? ` · reviewed ${formatTimestamp(request.reviewedAt)}` : ''}`;
+      document.getElementById('lobbyBadge').textContent = `${status[0].toUpperCase()}${status.slice(1)} request`;
+      document.getElementById('lobbyTitle').textContent = status === 'approved' ? 'Your access is approved' : status === 'rejected' ? 'Request not approved' : 'Waiting for Host Authorization';
+      document.getElementById('lobbyDescription').textContent = status === 'approved'
+        ? 'A host approved your request. The chat experience remains a static preview in this release.'
+        : status === 'rejected' ? 'A host declined this access request. Contact your inviter if you think this was a mistake.'
+          : 'Your access is pending approval. Keep this page open and you can see the host’s decision here.';
+      document.getElementById('openChatPreview').hidden = status !== 'approved';
+      const color = status === 'approved' ? '#8db497' : status === 'rejected' ? '#c77f78' : '#c6a56b';
+      document.getElementById('requestDot').style.background = color;
+      document.getElementById('lobbyDot').style.background = color;
+    }
+    function listenToOwnRequest(uid, restoreLobby = false) {
+      if (requestStatusUnsubscribe) requestStatusUnsubscribe();
+      // Rules restrict this listener to pendingRequests/{the authenticated UID}.
+      requestStatusUnsubscribe = firebaseApi.onValue(firebaseApi.ref(database, `satelliteAccess/pendingRequests/${uid}`), snapshot => {
+        const request = snapshot.val();
+        if (!request) return;
+        renderRequestStatus(request);
+        if (restoreLobby && views.entry.classList.contains('active')) showView('lobby');
+      }, error => {
+        setStatus(entryStatus, friendlyError(error), 'error');
+        document.getElementById('lobbyStatus').textContent = 'Could not load request status. Check your connection.';
+      });
+    }
+    async function handleEntrySubmit(event) {
+      event.preventDefault();
+      const name = displayName.value.trim();
+      const code = inviteCode.value.trim();
+      if (!name || !code) {
+        setStatus(entryStatus, 'Enter both your display name and invite code to continue.', 'error');
+        (!name ? displayName : inviteCode).focus();
+        return;
+      }
+      if (firebaseState === 'demo') {
+        setStatus(entryStatus, 'Demo mode: Firebase is not configured. No invitation was checked and no request was sent.', 'error');
+        return;
+      }
+      if (firebaseState !== 'ready') {
+        setStatus(entryStatus, 'Firebase is still connecting or unavailable. Try again when the connection is ready.', 'error');
+        return;
+      }
+      const submitButton = entryForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      setStatus(entryStatus, 'Creating a private session and checking your invitation…');
+      try {
+        if (!auth.currentUser) await firebaseApi.signInAnonymously(auth);
+        const result = await callWorker('requestAccess', { displayName: name, inviteCode: code });
+        if (result.status !== 'pending') throw new Error('The Worker did not confirm a pending request.');
+        listenToOwnRequest(auth.currentUser.uid);
+        document.getElementById('lobbyName').textContent = name;
+        document.getElementById('lobbyStatus').textContent = `Pending · submitted ${formatTimestamp(result.createdAt)}`;
+        showView('lobby');
+        setStatus(entryStatus, 'Request created. Follow its status in the waiting lobby.', 'success');
+      } catch (error) {
+        console.warn('Access request failed:', error);
+        setStatus(entryStatus, friendlyError(error), 'error');
+      } finally { submitButton.disabled = false; }
+    }
+    entryForm.addEventListener('submit', handleEntrySubmit);
+    document.getElementById('openChatPreview').addEventListener('click', () => showView('chat'));
+    document.getElementById('backToLobby').addEventListener('click', () => showView('lobby'));
+    document.getElementById('leaveLobby').addEventListener('click', () => showView('entry'));
+    document.getElementById('toggleInvite').addEventListener('click', event => {
+      const button = event.currentTarget;
+      const showing = inviteCode.type === 'text';
+      inviteCode.type = showing ? 'password' : 'text';
+      button.setAttribute('aria-pressed', String(!showing));
+      button.setAttribute('aria-label', showing ? 'Show invite code' : 'Hide invite code');
+    });
+    document.querySelectorAll('[data-home]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); showView('entry'); }));
+    document.getElementById('demoComposer').addEventListener('submit', event => event.preventDefault());
+    initializeFirebase();
+  </script>
+</body>
+</html>
