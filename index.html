@@ -259,7 +259,7 @@
             </div>
           </div>
           <button class="primary-btn" type="submit">Enter Satellite <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <p class="form-status" id="entryStatus" role="status" aria-live="polite">Demo mode: no invitation is verified and no access request is sent.</p>
+          <p class="form-status" id="entryStatus" role="status" aria-live="polite"></p>
           <div class="card-foot">A quiet space. By invitation only.</div>
         </form>
       </div>
@@ -387,6 +387,7 @@
         return;
       }
       setConnection('Connecting to Firebase…');
+      setStatus(entryStatus, 'Connecting to the invite service…');
       try {
         const version = '13.4.0';
         const [appSdk, authSdk, databaseSdk] = await Promise.all([
@@ -399,6 +400,7 @@
         auth = firebaseApi.getAuth(firebaseApp);
         database = firebaseApi.getDatabase(firebaseApp);
         firebaseState = 'ready';
+        setStatus(entryStatus, 'Invites are checked securely. Valid requests wait for host approval.');
         setConnection('Firebase initialized · checking connection', 'connected');
         firebaseApi.onValue(firebaseApi.ref(database, '.info/connected'), snapshot => {
           setConnection(snapshot.val() ? 'Firebase connected' : 'Firebase initialized · database offline', snapshot.val() ? 'connected' : '');
